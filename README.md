@@ -6,6 +6,10 @@
 
 **Live:** https://henry88587113-tech.github.io/seoul-trip-world/
 
+| 홈 | 돌발 이벤트 | 영수증 결과 |
+|---|---|---|
+| ![home](screenshots/home.png) | ![event](screenshots/event.png) | ![receipt](screenshots/receipt.png) |
+
 ## 게임 방법
 
 1. 오늘의 여행 티켓에서 **50,000~130,000원** 사이 랜덤 경비와 미션 3~4개를 받습니다. (500원 단위)
