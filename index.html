@@ -583,6 +583,7 @@ var STR = {
     guideHint: '💡 힌트는 이번 판에 딱 1번이에요!',
     guideInstall: '📲 홈 화면에 추가하면 앱처럼 전체 화면으로 열려요!',
     guideReceipt: '🧾 지금까지 쓴 내역이에요. 확인했으면 닫고 계속 여행하세요!',
+    guideLang: '🌐 언어를 누르면 모든 화면이 바로 바뀌어요!',
     heroKicker: 'SEOUL · DAY TRIP',
     heroTitle: '오늘 경비로 서울 한 바퀴',
     heroSub: '랜덤 경비를 0원에 맞추고, 미션을 채우면 완벽한 하루!',
@@ -738,6 +739,7 @@ var STR = {
     guideHint: '💡 Only one hint per trip!',
     guideInstall: '📲 Add it to your home screen and it opens full screen like an app!',
     guideReceipt: '🧾 Everything you have spent so far. Close it and keep traveling!',
+    guideLang: '🌐 Tap a language and every screen switches instantly!',
     heroKicker: 'SEOUL · DAY TRIP',
     heroTitle: 'One day in Seoul, one random budget',
     heroSub: 'Hit exactly 0 won and finish every mission for a perfect day.',
@@ -893,6 +895,7 @@ var STR = {
     guideHint: '💡 ヒントはこの旅行で1回だけ！',
     guideInstall: '📲 ホーム画面に追加するとアプリのように全画面で開きます！',
     guideReceipt: '🧾 ここまでの支払いです。確認したら閉じて続けよう！',
+    guideLang: '🌐 言語を押すと全画面がすぐ切り替わります！',
     heroKicker: 'SEOUL · DAY TRIP',
     heroTitle: '今日の予算でソウル一周',
     heroSub: 'ランダム予算を0ウォンに合わせ、ミッションを全部クリアしよう！',
@@ -1048,6 +1051,7 @@ var STR = {
     guideHint: '💡 ¡Solo una pista por viaje!',
     guideInstall: '📲 Añádela a tu pantalla de inicio y se abre a pantalla completa.',
     guideReceipt: '🧾 Todo lo gastado hasta ahora. ¡Ciérralo y sigue el viaje!',
+    guideLang: '🌐 ¡Toca un idioma y toda la pantalla cambia al instante!',
     heroKicker: 'SEOUL · DAY TRIP',
     heroTitle: 'Un día en Seúl con un presupuesto al azar',
     heroSub: 'Llega a 0 wones y completa las misiones para un día perfecto.',
@@ -2731,7 +2735,8 @@ function rankingRows() {
     var s = state.sheet, body = '', title = '';
     if (s === 'lang') {
       title = T('language');
-      body = '<div class="lang-grid">' + LANGS.map(function (l) {
+      body = '<div class="guide" style="margin:0 0 9px">' + esc(T('guideLang')) + '</div>' +
+        '<div class="lang-grid">' + LANGS.map(function (l) {
         return '<button class="mode" data-act="setlang:' + l + '">' +
           '<span class="mode-ico">' + FLAG[l] + '</span>' +
           '<span class="mode-body"><span class="mode-t">' + LANG_NAME[l] + '</span>' +
