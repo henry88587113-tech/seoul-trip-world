@@ -1916,6 +1916,8 @@ function rankingRows() {
   var app = document.getElementById('app');
 
   /* ---------------- i18n / format ---------------- */
+  var GUIDE_URL = 'https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4';
+
   function T(k, vars) {
     var s = STR[state.lang] || STR.ko;
     var v = (s && s[k] != null) ? s[k] : (STR.ko[k] != null ? STR.ko[k] : k);
@@ -2821,7 +2823,7 @@ function rankingRows() {
         '<div class="sheet-hintline">' + esc(T('hintAsk')) + '</div>';
     } else if (s === 'guide') {
       title = T('guide');
-      var gOpen = '<a class="btn btn-primary" href="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>';
+      var gOpen = '<a class="btn btn-primary" href="' + GUIDE_URL + '" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>';
       if (window.__MINI__) {
         body = '<div class="guide-wrap">' +
           '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' +
@@ -2834,7 +2836,7 @@ function rankingRows() {
       } else {
         body = '<div class="guide-wrap">' +
           '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto">' +
-            '<source src="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" type="video/mp4">' +
+            '<source src="' + GUIDE_URL + '" type="video/mp4">' +
           '</video>' +
           '<div class="guide-fallback" id="guideFallback">' +
             '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' + gOpen +
