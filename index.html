@@ -350,7 +350,7 @@ html[data-wide] .app{max-width:520px}
 .guide-row .btn{flex:1}
 .guide-fallback{display:none;flex-direction:column;gap:9px;background:var(--paper-2);border:1px dashed var(--line);border-radius:14px;padding:14px}
 .guide-fallback .gf-msg{font-size:12px;color:var(--ink-2);line-height:1.45}
-.guide-fallback .btn{text-decoration:none;display:block;text-align:center}
+.guide-fallback .btn,.guide-wrap a.btn{text-decoration:none;display:block;text-align:center}
 .guide-cap{font-size:11px;color:var(--muted);text-align:center;line-height:1.4}
 
 /* ---------------- sheet ---------------- */
@@ -2821,20 +2821,31 @@ function rankingRows() {
         '<div class="sheet-hintline">' + esc(T('hintAsk')) + '</div>';
     } else if (s === 'guide') {
       title = T('guide');
-      body = '<div class="guide-wrap">' +
-        '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto">' +
-          '<source src="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" type="video/mp4">' +
-        '</video>' +
-        '<div class="guide-fallback" id="guideFallback">' +
+      var gOpen = '<a class="btn btn-primary" href="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>';
+      if (window.__MINI__) {
+        body = '<div class="guide-wrap">' +
           '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' +
-          '<a class="btn btn-primary" href="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>' +
-        '</div>' +
-        '<div class="guide-row">' +
-          '<button class="btn btn-primary" data-act="guideSound">🔊 ' + esc(T('guideSound')) + '</button>' +
+          '<ol class="ins-steps"><li><span class="n">1</span><span>' + esc(T('how1')) + '</span></li>' +
+          '<li><span class="n">2</span><span>' + esc(T('how2')) + '</span></li>' +
+          '<li><span class="n">3</span><span>' + esc(T('how3')) + '</span></li></ol>' +
+          gOpen +
           '<button class="btn" data-act="closeSheet">' + esc(T('close')) + '</button>' +
-        '</div>' +
-        '<div class="guide-cap">' + esc(T('guideCap')) + '</div>' +
-      '</div>';
+        '</div>';
+      } else {
+        body = '<div class="guide-wrap">' +
+          '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto">' +
+            '<source src="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" type="video/mp4">' +
+          '</video>' +
+          '<div class="guide-fallback" id="guideFallback">' +
+            '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' + gOpen +
+          '</div>' +
+          '<div class="guide-row">' +
+            '<button class="btn btn-primary" data-act="guideSound">🔊 ' + esc(T('guideSound')) + '</button>' +
+            '<button class="btn" data-act="closeSheet">' + esc(T('close')) + '</button>' +
+          '</div>' +
+          '<div class="guide-cap">' + esc(T('guideCap')) + '</div>' +
+        '</div>';
+      }
     } else if (s === 'receipt') {
       title = T('receipt');
       body = receiptMini(state.game);
