@@ -1,0 +1,49 @@
+{
+  "name": "서울 하루 여행 · How Much Korea?",
+  "short_name": "서울 하루 여행",
+  "id": "/seoul-trip-world/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#f7efdd",
+  "theme_color": "#f7efdd",
+  "orientation": "portrait",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": [
+    "games",
+    "travel",
+    "education"
+  ],
+  "description": "A 1-2 minute Seoul day trip game: random budget, hidden prices, 0 won goal. Gyeongbokgung, Gwangjang, Hongdae, Myeongdong, Namsan, Hangang. EN/KO/JA/ES.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

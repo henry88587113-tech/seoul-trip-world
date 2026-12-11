@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7efdd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="서울 하루 여행 — How Much Korea? 랜덤 경비를 0원에 맞추고 미션을 채우는 1~2분 서울 여행 게임. 경복궁·광장시장·홍대·명동·남산·한강. EN/KO/JA/ES.">
+<title>서울 하루 여행</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23f7efdd'/%3E%3Ctext x='50' y='72' font-size='56' text-anchor='middle'%3E%F0%9F%97%BA%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+/* =========================================================
+   서울 하루 여행 — styles
+   paper travel journal · stamp red · seoul green
+   ========================================================= */
+:root{
+  --paper:#f7efdd;
+  --paper-2:#efe2c9;
+  --card:#fffaf0;
+  --ink:#241f18;
+  --muted:#7b6d59;
+  --line:#e2d3b6;
+  --stamp:#c8442c;
+  --stamp-soft:#f6d9d1;
+  --seoul:#1c6b52;
+  --seoul-soft:#dcece3;
+  --sun:#e8a12e;
+  --sky:#4977a8;
+  --green:#177a4c;
+  --green-2:#0f5d3a;
+  --shadow:0 2px 0 rgba(84,63,33,.07), 0 10px 24px rgba(84,63,33,.07);
+  --display:'Jua', 'Pretendard', system-ui, sans-serif;
+  --body:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#14110d;
+    --paper-2:#1d1913;
+    --card:#211c15;
+    --ink:#f5ecda;
+    --muted:#a99a82;
+    --line:#3c3428;
+    --stamp:#ff6b4f;
+    --stamp-soft:#4a271f;
+    --seoul:#66c7a5;
+    --seoul-soft:#1d3a30;
+    --sun:#ffc46b;
+    --sky:#8fb4de;
+    --green:#1d9a61;
+    --green-2:#16794c;
+    --shadow:0 2px 0 rgba(0,0,0,.25), 0 12px 28px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{background:var(--paper)}
+body{
+  font-family:var(--body);color:var(--ink);background:var(--paper);
+  overflow-x:hidden;font-size:14px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-decoration:none}
+small{font-size:11px}
+
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;position:relative}
+html[data-wide] .app{max-width:520px}
+@media (min-width:760px){
+  body:before{
+    content:'';position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(232,161,46,.10), transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(28,107,82,.10), transparent 45%),
+      var(--paper);
+  }
+  .app{box-shadow:0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.08);background:var(--paper)}
+}
+
+/* ---------------- top bar ---------------- */
+.fascia{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:8px;
+  padding:10px 14px 9px;
+  background:color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.fascia .brand{display:flex;flex-direction:column;line-height:1.05;margin-right:auto;min-width:0}
+.fascia .brand b{font-family:var(--display);font-size:16px;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fascia .brand i{font-style:normal;font-size:9px;letter-spacing:1.6px;color:var(--stamp);font-weight:800;text-transform:uppercase}
+.tool{
+  width:34px;height:34px;border-radius:10px;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:15px;background:var(--card);
+  flex:0 0 auto;
+}
+.tool.on{border-color:var(--seoul);background:var(--seoul-soft)}
+.tool.off{opacity:.45}
+
+/* ---------------- home ---------------- */
+.screen{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.home-hero{padding:22px 16px 4px;position:relative}
+.home-hero .kicker{
+  display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:800;
+  letter-spacing:2.2px;color:var(--seoul);text-transform:uppercase;
+}
+.home-hero .kicker:before{content:'';width:18px;height:2px;background:var(--seoul);display:block}
+.home-hero h1{
+  font-family:var(--display);font-size:27px;line-height:1.16;margin:8px 0 6px;
+  letter-spacing:-.4px;max-width:296px;
+}
+.home-hero h1 em{font-style:normal;color:var(--stamp);position:relative}
+.home-hero p{color:var(--muted);font-size:12.5px;max-width:300px}
+.hero-stamp{
+  position:absolute;right:14px;top:22px;width:64px;height:64px;border-radius:50%;
+  border:2px dashed var(--stamp);color:var(--stamp);display:grid;place-items:center;
+  font-family:var(--display);font-size:11px;line-height:1.1;text-align:center;
+  transform:rotate(-11deg);opacity:.9;
+}
+.hero-stamp b{display:block;font-size:17px}
+
+/* ticket */
+.ticket-wrap{padding:14px 14px 4px}
+.ticket{
+  position:relative;width:100%;display:grid;grid-template-columns:52px 1fr 74px;
+  background:var(--card);border-radius:16px;box-shadow:var(--shadow);
+  border:1px solid var(--line);overflow:hidden;text-align:left;
+  transition:transform .12s ease;
+}
+.ticket:active{transform:scale(.985)}
+.ticket .stub{
+  border-right:1px dashed var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(180deg, var(--stamp-soft), transparent);
+  color:var(--stamp);font-weight:800;font-size:9px;letter-spacing:1px;
+}
+.ticket .stub b{font-family:var(--display);font-size:13px;letter-spacing:0;color:var(--stamp)}
+.ticket .body{padding:12px 12px 11px;min-width:0}
+.ticket .label{display:block;font-size:9.5px;letter-spacing:1.4px;color:var(--muted);font-weight:700;text-transform:uppercase}
+.ticket .budget{display:block;font-family:var(--display);font-size:31px;line-height:1.1;letter-spacing:-.5px;margin:1px 0 6px}
+.ticket .budget small{font-family:var(--body);font-size:13px;font-weight:700;color:var(--muted);margin-left:2px}
+.ticket .ms{display:flex;flex-wrap:wrap;gap:4px}
+.ticket .ms span{
+  font-size:10px;border:1px dashed var(--line);border-radius:6px;padding:2px 6px;color:var(--muted);
+}
+.ticket .barcode-col{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:8px 6px;border-left:1px dashed var(--line);
+}
+.ticket .barcode-col .no{font-family:var(--mono);font-size:7px;color:var(--muted);letter-spacing:-.2px}
+.barcode{width:100%;height:34px;display:block}
+.ticket .reroll-tip{text-align:left;font-size:10.5px;color:var(--muted);padding:7px 2px 0}
+
+/* install */
+.install-cta{
+  display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:14px 14px 2px;
+  padding:11px 13px;border-radius:14px;
+  background:linear-gradient(135deg, var(--green), var(--green-2));
+  color:#fff;box-shadow:0 8px 18px rgba(23,122,76,.28);
+  text-align:left;
+}
+.install-cta .ic{font-size:21px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.install-cta .tx{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.install-cta .tx b{font-size:14px;font-weight:800}
+.install-cta .tx i{font-style:normal;font-size:10.5px;opacity:.9}
+.install-cta .ar{margin-left:auto;font-size:20px;opacity:.9}
+
+/* modes */
+.modes{padding:14px;display:flex;flex-direction:column;gap:9px}
+.mode{
+  display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 13px;box-shadow:0 1px 0 rgba(0,0,0,.03);
+  transition:transform .1s ease;
+}
+.mode:active{transform:scale(.985)}
+.mode .mode-ico{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:21px;
+  background:var(--paper-2);flex:0 0 auto;
+}
+.mode.m-solo .mode-ico{background:#fdeccb}
+.mode.m-ai .mode-ico{background:#e2ebf7}
+.mode.m-duo .mode-ico{background:var(--seoul-soft)}
+@media (prefers-color-scheme: dark){
+  .mode.m-solo .mode-ico{background:#3a2c14}
+  .mode.m-ai .mode-ico{background:#1c2a3c}
+}
+.mode .mode-body{display:flex;flex-direction:column;min-width:0}
+.mode .mode-t{font-weight:800;font-size:14px}
+.mode .mode-d{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mode .mode-go{margin-left:auto;font-size:20px;color:var(--muted)}
+
+.stat-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:2px 14px 12px;
+}
+.stat{background:var(--paper-2);border-radius:11px;padding:8px 9px;border:1px solid var(--line)}
+.stat .k{font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:.4px}
+.stat .v{font-family:var(--display);font-size:18px;line-height:1.2}
+
+.how{margin:2px 14px 12px;padding:12px 13px;border:1px dashed var(--line);border-radius:12px;background:color-mix(in srgb, var(--card) 55%, transparent)}
+.how h3{font-size:11px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin-bottom:8px}
+.how-step{display:flex;gap:8px;font-size:11.5px;color:var(--ink);margin-bottom:6px;line-height:1.4}
+.how-step:last-child{margin-bottom:0}
+.how-n{
+  flex:0 0 auto;width:17px;height:17px;border-radius:50%;background:var(--stamp);color:#fff;
+  font-size:10px;font-weight:800;display:grid;place-items:center;margin-top:1px;
+}
+
+/* thin house ad */
+.ad{
+  display:flex;align-items:center;gap:7px;margin:6px 14px 12px;padding:7px 9px;
+  border:1px solid var(--line);border-radius:9px;background:var(--paper-2);
+  font-size:10.5px;color:var(--muted);min-width:0;
+}
+.ad .badge{font-size:8px;border:1px solid var(--line);border-radius:3px;padding:0 3px;color:var(--muted);font-weight:700;flex:0 0 auto}
+.ad .ico{flex:0 0 auto}
+.ad .t{font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad .host{display:none}
+.ad .cta{margin-left:auto;flex:0 0 auto;color:var(--seoul);font-weight:800;font-size:10px}
+.ad.wide{flex-wrap:nowrap}
+.ad.wide .d{display:none}
+@media (min-width:420px){ .ad.wide .d{display:inline;color:var(--muted);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} }
+
+.foot-note{text-align:center;font-size:9.5px;color:var(--muted);padding:2px 0 4px;letter-spacing:.6px}
+
+/* action guide line */
+.guide{
+  display:block;background:var(--seoul-soft);color:var(--seoul);
+  border-left:3px solid var(--seoul);border-radius:8px;
+  padding:7px 10px;font-size:11px;font-weight:700;line-height:1.4;
+  margin:8px 14px 4px;
+}
+.guide.big{font-size:12.5px;padding:9px 11px;margin:14px 14px 0}
+.guide.stamp{background:var(--stamp-soft);color:var(--stamp);border-left-color:var(--stamp)}
+.guide.on-card{margin:8px 0 0;font-size:11px}
+
+/* ---------------- trip ---------------- */
+.trip-top{
+  position:sticky;top:53px;z-index:15;
+  padding:10px 14px 9px;
+  background:color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.wallet{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.wallet .lab{font-size:10px;letter-spacing:1.2px;color:var(--muted);font-weight:800;text-transform:uppercase}
+.wallet .num{font-family:var(--display);font-size:27px;line-height:1.05;letter-spacing:-.5px}
+.wallet .num small{font-family:var(--body);font-size:12px;color:var(--muted);margin-left:1px}
+.wallet .zero{color:var(--stamp)}
+.wallet .side{text-align:right;font-size:10px;color:var(--muted);line-height:1.35;padding-bottom:2px}
+.wallet .side b{display:block;font-size:12px;color:var(--ink)}
+.bar{height:7px;border-radius:99px;background:var(--line);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--sun),var(--stamp));transition:width .35s ease}
+.trip-tools{display:flex;gap:6px;margin-top:8px;align-items:center}
+.hint-btn{
+  display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;
+  border:1px solid var(--sun);color:#7a4f00;background:#fdf0d3;border-radius:99px;padding:5px 10px;
+}
+@media (prefers-color-scheme: dark){ .hint-btn{color:#ffd79a;background:#3a2a12} }
+.hint-btn.used{opacity:.45;border-style:dashed}
+.trip-tools .spacer{margin-left:auto}
+.mini-count{font-size:10.5px;color:var(--muted);font-weight:700}
+.quit-link{width:26px;height:26px;border-radius:50%;background:var(--paper-2);color:var(--muted);display:grid;place-items:center;font-size:11px;border:1px solid var(--line);flex:0 0 auto}
+
+.missions{display:flex;flex-wrap:wrap;gap:6px;padding:9px 14px 10px;min-width:0}
+.mchip{
+  flex:0 0 auto;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;
+  border:1px dashed var(--line);border-radius:99px;padding:5px 9px;color:var(--muted);background:var(--card);
+}
+.mchip.on{border:1px solid var(--seoul);color:var(--seoul);background:var(--seoul-soft);border-style:solid}
+.mchip .tick{font-size:10px}
+
+.map-wrap{position:relative;padding:2px 14px 8px}
+.map-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.map-head h2{font-family:var(--display);font-size:17px}
+.map-head span{font-size:10.5px;color:var(--muted)}
+.map-grid{
+  position:relative;display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+.map-grid:before{
+  content:'';position:absolute;inset:-6px;border-radius:16px;z-index:-1;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size:26px 26px;opacity:.35;
+}
+.spot{
+  position:relative;text-align:left;background:var(--card);border:1px solid var(--line);
+  border-radius:13px;padding:11px 11px 9px;box-shadow:0 1px 0 rgba(0,0,0,.03);
+  display:flex;flex-direction:column;gap:2px;transition:transform .1s ease;
+}
+.spot:active{transform:scale(.975)}
+.spot .top{display:flex;align-items:center;gap:6px}
+.spot .emoji{font-size:24px;line-height:1}
+.spot .range{margin-left:auto;font-size:9px;font-weight:800;color:var(--seoul);background:var(--seoul-soft);border-radius:5px;padding:2px 5px;white-space:nowrap}
+.spot h4{font-family:var(--display);font-size:14.5px;line-height:1.2;margin-top:2px}
+.spot .sub{font-size:9.5px;color:var(--muted);line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:24px}
+.spot .go{position:absolute;right:9px;bottom:7px;font-size:13px;color:var(--line)}
+.spot.visited{border-color:var(--seoul)}
+.spot .stamp-mark{
+  position:absolute;right:8px;bottom:6px;transform:rotate(-13deg);
+  border:1.6px solid var(--stamp);color:var(--stamp);border-radius:50%;
+  width:36px;height:36px;display:grid;place-items:center;font-size:7px;font-weight:900;
+  letter-spacing:.4px;opacity:.85;
+}
+.spot.ride-card{grid-column:1 / -1;flex-direction:row;align-items:center;gap:10px;padding:10px 12px}
+.spot.ride-card .emoji{font-size:22px}
+.spot.ride-card h4{margin:0;font-size:14px}
+.spot.ride-card .sub{min-height:0;-webkit-line-clamp:1}
+.spot.ride-card .range{background:#fdeccb;color:#7a4f00}
+@media (prefers-color-scheme: dark){ .spot.ride-card .range{background:#3a2c14;color:#ffd79a} }
+
+.trip-bottom{
+  position:sticky;bottom:0;z-index:16;display:flex;gap:8px;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, transparent, color-mix(in srgb, var(--paper) 92%, transparent) 28%);
+}
+.btn{
+  border:1px solid var(--line);background:var(--card);border-radius:12px;
+  padding:11px 14px;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-primary{background:var(--stamp);border-color:var(--stamp);color:#fff;box-shadow:0 6px 14px rgba(200,68,44,.28)}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-ghost{background:transparent}
+.btn.wide{width:100%}
+.btn:active{transform:scale(.98)}
+.trip-bottom .receipt-btn{flex:0 0 auto}
+.trip-bottom .finish-btn{flex:1}
+
+/* ---------------- sheet ---------------- */
+.backdrop{position:fixed;inset:0;background:rgba(20,14,6,.45);z-index:40;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{
+  position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:520px;margin:0 auto;
+  background:var(--paper);border-radius:20px 20px 0 0;padding:8px 0 calc(10px + env(safe-area-inset-bottom));
+  max-height:86vh;display:flex;flex-direction:column;
+  animation:up .22s cubic-bezier(.2,.9,.2,1);
+  box-shadow:0 -8px 40px rgba(0,0,0,.25);
+}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-grip{width:38px;height:4px;border-radius:99px;background:var(--line);margin:2px auto 6px}
+.sheet-h{display:flex;align-items:center;gap:8px;padding:2px 16px 10px;font-family:var(--display);font-size:18px;border-bottom:1px solid var(--line)}
+.sheet-h .x{margin-left:auto;width:30px;height:30px;border-radius:50%;background:var(--paper-2);display:grid;place-items:center;font-size:13px}
+.sheet-body{overflow-y:auto;padding:12px 16px 6px;min-height:0;max-height:calc(86vh - 130px)}
+.sheet-actions{display:flex;gap:8px;padding:10px 16px 2px}
+.sheet-actions .btn{flex:1}
+.sheet-note{font-size:11px;color:var(--muted);margin-bottom:10px}
+
+/* spot sheet items */
+.spot-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.spot-head .em{font-size:30px}
+.spot-head h4{font-family:var(--display);font-size:18px;line-height:1.2}
+.spot-head p{font-size:10.5px;color:var(--muted)}
+.items{display:flex;flex-direction:column;gap:6px}
+.item{
+  display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:11px;padding:9px 10px;width:100%;text-align:left;
+}
+.item .em{font-size:21px;flex:0 0 auto}
+.item .nm{min-width:0;flex:1}
+.item .nm b{font-size:12.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .nm i{font-style:normal;font-size:9.5px;color:var(--muted)}
+.item .pr{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap}
+.item .pr.q{color:var(--stamp);font-family:var(--display);font-size:16px;letter-spacing:1px}
+.item .add{
+  flex:0 0 auto;width:28px;height:28px;border-radius:9px;background:var(--seoul);color:#fff;
+  font-size:17px;font-weight:700;display:grid;place-items:center;
+}
+.item.owned{border-color:var(--seoul);background:var(--seoul-soft)}
+.item.owned .add{background:var(--seoul)}
+.item.hidden .pr{color:var(--stamp)}
+.item-ask{border:1px dashed var(--stamp);background:var(--stamp-soft);border-radius:11px;padding:10px;margin-top:6px}
+.item-ask p{font-size:12px;font-weight:700;margin-bottom:8px}
+.item-ask .row{display:flex;gap:6px}
+.item-ask .row .btn{flex:1;padding:9px;font-size:12px}
+.ride-list .item .add{background:var(--sun);color:#3a2a12}
+.free-tag{color:var(--seoul);font-weight:800;font-family:var(--body);font-size:11px}
+.sheet-hintline{font-size:10.5px;color:var(--muted);margin:8px 0 2px;text-align:center}
+
+/* ---------------- event modal ---------------- */
+.modal-wrap{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:18px}
+.modal-wrap .backdrop{position:absolute;inset:0;z-index:0}
+.evt{
+  position:relative;z-index:1;width:100%;max-width:340px;background:var(--card);border-radius:18px;
+  padding:18px 16px 14px;box-shadow:0 20px 60px rgba(0,0,0,.35);
+  animation:pop .28s cubic-bezier(.2,1.3,.4,1);text-align:center;
+  border:1px solid var(--line);
+}
+@keyframes pop{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+.evt .tag{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);
+  background:var(--stamp);color:#fff;font-size:9px;font-weight:900;letter-spacing:1.4px;
+  border-radius:99px;padding:3px 10px;white-space:nowrap;
+}
+.evt .em{font-size:42px;line-height:1;margin:6px 0 4px}
+.evt h3{font-family:var(--display);font-size:19px;margin-bottom:3px}
+.evt p{font-size:11.5px;color:var(--muted);margin-bottom:12px}
+.evt .opt{
+  display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+  background:var(--paper-2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;
+  font-size:12px;font-weight:700;margin-bottom:7px;
+}
+.evt .opt:last-child{margin-bottom:0}
+.evt .opt .price{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--stamp);font-weight:700;white-space:nowrap}
+.evt .opt[disabled]{opacity:.4}
+
+/* ---------------- result ---------------- */
+.result{padding:0 0 8px}
+.result-head{position:relative;padding:20px 16px 4px;text-align:center}
+.big-stamp{
+  width:106px;height:106px;border-radius:50%;border:3px solid var(--stamp);color:var(--stamp);
+  display:grid;place-items:center;margin:0 auto 8px;transform:rotate(-9deg);
+  font-family:var(--display);line-height:1.05;box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5.5px var(--stamp);
+  background:color-mix(in srgb, var(--stamp-soft) 40%, transparent);
+  animation:stampIn .4s cubic-bezier(.2,1.4,.4,1);
+}
+@keyframes stampIn{0%{transform:rotate(-9deg) scale(2);opacity:0}70%{transform:rotate(-9deg) scale(.94);opacity:1}100%{transform:rotate(-9deg) scale(1)}}
+.big-stamp b{font-size:22px;display:block}
+.big-stamp span{font-size:7.5px;letter-spacing:.4px}
+.result-head h1{font-family:var(--display);font-size:19px;margin-top:2px}
+.result-head p{font-size:11px;color:var(--muted)}
+.score-line{display:flex;justify-content:center;gap:8px;align-items:baseline;margin:10px 0 4px}
+.score-line .sc{font-family:var(--display);font-size:40px;line-height:1;color:var(--seoul)}
+.score-line .sc small{font-size:14px;color:var(--muted)}
+.score-line .gr{
+  font-family:var(--display);font-size:22px;color:#fff;background:var(--stamp);
+  border-radius:9px;padding:3px 9px;transform:rotate(-3deg);
+}
+.title-chip{
+  display:inline-block;font-family:var(--display);font-size:14px;border:1.5px dashed var(--seoul);
+  color:var(--seoul);border-radius:99px;padding:3px 12px;margin-top:2px;
+}
+.result-sub{font-size:10.5px;color:var(--muted);margin-top:6px}
+
+/* receipt */
+.receipt-wrap{padding:14px 14px 6px;position:relative}
+.receipt{
+  position:relative;background:#fffdf6;color:#1d1a15;border-radius:2px;
+  padding:16px 15px 14px;font-family:var(--mono);font-size:11px;
+  box-shadow:0 10px 26px rgba(60,45,20,.16);
+}
+.receipt .rtear{position:absolute;left:0;right:0;height:7px;display:block}
+.receipt .rtear.top{top:-6px;transform:rotate(180deg)}
+.receipt .rtear.bot{bottom:-6px}
+.receipt .rh{text-align:center;border-bottom:1px dashed #c9bda8;padding-bottom:8px;margin-bottom:8px}
+.receipt .rh b{font-family:var(--display);font-size:15px;letter-spacing:.5px;display:block}
+.receipt .rh span{font-size:9px;letter-spacing:1.6px;color:#7a6d5b}
+.receipt .meta{display:flex;justify-content:space-between;font-size:9px;color:#7a6d5b;margin-bottom:8px}
+.rline{display:flex;gap:6px;align-items:baseline;margin-bottom:5px;opacity:0;animation:printIn .2s ease forwards}
+@keyframes printIn{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
+.rline .rn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rline .rq{color:#7a6d5b;font-size:9.5px}
+.rline .rp{font-weight:700;white-space:nowrap}
+.rline.refund .rp{color:#1c6b52}
+.rline .dots{flex:0 1 auto;border-bottom:1px dotted #d9cdb9;min-width:10px;margin:0 2px;transform:translateY(-3px)}
+.rtotal{border-top:1px dashed #c9bda8;margin-top:9px;padding-top:8px}
+.rtotal .rline{margin-bottom:4px;font-size:12px}
+.rtotal .rline.big{font-size:14px}
+.rtotal .rline.big .rp{color:#c8442c;font-size:16px}
+.rfoot{text-align:center;margin-top:10px;border-top:1px dashed #c9bda8;padding-top:8px;font-size:9px;color:#7a6d5b;letter-spacing:.5px}
+.rfoot .barcode{height:28px;margin-top:6px}
+.rstamp{
+  position:absolute;right:16px;top:44px;transform:rotate(-12deg);
+  border:2px solid #c8442c;color:#c8442c;border-radius:50%;width:64px;height:64px;
+  display:grid;place-items:center;font-family:var(--display);font-size:11px;line-height:1.05;text-align:center;
+  opacity:.92;animation:stampIn .45s .5s both;
+}
+.rstamp small{font-size:7px;letter-spacing:1px;display:block}
+
+/* mini receipt for duo compare */
+.duo-cards{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 14px 4px}
+.duo-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px}
+.duo-card.me{border-color:var(--seoul);box-shadow:0 0 0 1px var(--seoul) inset}
+.duo-card .who{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:.6px;display:flex;align-items:center;gap:5px}
+.duo-card .sc{font-family:var(--display);font-size:24px;line-height:1.2;margin-top:2px}
+.duo-card .rows{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.duo-card .rows b{color:var(--ink)}
+.winner{text-align:center;font-family:var(--display);font-size:17px;color:var(--stamp);padding:8px 0 0}
+.vs-badge{text-align:center;font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:800}
+
+/* missions result */
+.rsec{padding:10px 14px 2px}
+.rsec h3{font-size:10.5px;letter-spacing:1.4px;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.mlist{display:flex;flex-direction:column;gap:5px}
+.mrow{display:flex;align-items:center;gap:7px;font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 10px}
+.mrow .ic{font-size:13px}
+.mrow .val{margin-left:auto;font-weight:800;font-size:11px;color:var(--muted)}
+.mrow.on{border-color:var(--seoul)}
+.mrow.on .val{color:var(--seoul)}
+.mrow .val.no{color:var(--stamp)}
+
+/* ranking */
+.rank{display:flex;flex-direction:column;gap:4px}
+.rrow{display:flex;align-items:center;gap:8px;font-size:11.5px;padding:6px 9px;border-radius:8px;background:var(--card);border:1px solid transparent}
+.rrow.me{border-color:var(--stamp);background:var(--stamp-soft)}
+.rrow .pos{width:16px;text-align:center;font-weight:900;color:var(--muted);font-size:10px}
+.rrow .av{font-size:14px}
+.rrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.rrow .nm i{font-style:normal;font-size:9px;color:var(--muted);font-weight:400;margin-left:4px}
+.rrow .pts{font-family:var(--mono);font-weight:700;font-size:11px}
+.rank-note{font-size:9.5px;color:var(--muted);margin-top:5px;text-align:right}
+
+/* review */
+.stars{display:flex;gap:4px;margin:2px 0 8px}
+.stars button{font-size:24px;line-height:1;color:var(--line);filter:grayscale(1);transition:transform .1s}
+.stars button.on{color:var(--sun);filter:none;transform:scale(1.06)}
+.review-box{display:flex;flex-direction:column;gap:6px}
+.review-box textarea{
+  width:100%;min-height:52px;resize:none;border:1px solid var(--line);border-radius:9px;
+  background:var(--card);color:var(--ink);padding:8px 10px;font-family:inherit;font-size:12px;
+}
+.review-box textarea::placeholder{color:var(--muted)}
+.rev{padding:8px 0;border-bottom:1px dashed var(--line);font-size:11px}
+.rev:last-child{border-bottom:0}
+.rev .top{display:flex;align-items:center;gap:5px;margin-bottom:2px}
+.rev .top b{font-size:11px}
+.rev .stars-mini{color:var(--sun);font-size:10px;letter-spacing:1px}
+.rev .txt{color:var(--muted);line-height:1.4}
+.rev-head{display:flex;align-items:center;justify-content:space-between;cursor:pointer;font-size:11px;color:var(--muted);padding:4px 0}
+
+/* misc */
+.toast{
+  position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);font-size:12px;font-weight:700;
+  padding:8px 14px;border-radius:99px;z-index:60;white-space:nowrap;max-width:88vw;
+  animation:toastIn .18s ease;box-shadow:0 8px 20px rgba(0,0,0,.25);
+}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+.lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lang-grid .mode{padding:10px}
+.ins-steps{list-style:none;margin:0 0 10px;padding:0;display:flex;flex-direction:column;gap:8px}
+.ins-steps li{display:flex;gap:8px;font-size:12px;line-height:1.4;align-items:flex-start}
+.ins-steps .n{flex:0 0 auto;width:19px;height:19px;border-radius:50%;background:var(--seoul);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800}
+.ins-url{font-size:10px;color:var(--muted);word-break:break-all;margin-bottom:6px}
+.ins-url a{color:var(--seoul);font-weight:700}
+.ins-lead{font-size:11.5px;color:var(--muted);margin-bottom:10px;line-height:1.45}
+.share-text{width:100%;min-height:110px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:11px;padding:9px;resize:none}
+.hint-card{background:var(--stamp-soft);border:1px dashed var(--stamp);border-radius:11px;padding:12px;text-align:center;font-size:12.5px;font-weight:700;line-height:1.45}
+
+@media (max-width:359px){
+  .home-hero h1{font-size:26px}
+  .ticket .budget{font-size:26px}
+  .wallet .num{font-size:23px}
+  .spot h4{font-size:13.5px}
+}
+
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f7efdd">
+<meta name="apple-mobile-web-app-title" content="서울 하루 여행">
+</head>
+<body>
+<div id="app" class="app"></div>
+<noscript><p style="padding:24px;font-family:sans-serif">This game needs JavaScript. · 이 게임은 JavaScript가 필요합니다.</p></noscript>
+<script>
+/* ==== data.js ==== */
+/* =========================================================
+   서울 하루 여행 — How Much Korea? (경량 꿀잼판)
+   data: 4-language strings, spots, items, events, missions
+   ========================================================= */
+
+var LANGS = ['ko', 'en', 'ja', 'es'];
+var LOCALE = { ko: 'ko-KR', en: 'en-US', ja: 'ja-JP', es: 'es-ES' };
+var LANG_NAME = { ko: '한국어', en: 'English', ja: '日本語', es: 'Español' };
+var FLAG = { ko: '🇰🇷', en: '🇺🇸', ja: '🇯🇵', es: '🇪🇸' };
+
+var STR = {
+  ko: {
+    appName: '서울 하루 여행',
+    tagline: 'How Much Korea?',
+    guideHome: '👇 원하는 플레이 방식을 눌러 바로 시작하세요!',
+    guideMap: '🗺️ 가고 싶은 서울 장소를 눌러 보세요!',
+    guideSpot: '❓ 숨은 가격은 사야 알 수 있어요. 초록 + 를 눌러 담아 보세요!',
+    guideRide: '🚇 이동수단을 고르고 결제하세요. 택시는 가격이 비밀이에요!',
+    guideEvent: '👇 하나를 고르면 바로 반영돼요!',
+    guideFinish: '🧾 남은 돈을 확인하고 ‘마치기’를 누르면 끝!',
+    guideResult: '📸 아래 영수증을 확인하고 별점도 남겨 보세요!',
+    guideHandover: '📱 폰을 플레이어 2에게 넘기고 시작을 누르세요!',
+    guideHint: '💡 힌트는 이번 판에 딱 1번이에요!',
+    guideInstall: '📲 홈 화면에 추가하면 앱처럼 전체 화면으로 열려요!',
+    guideReceipt: '🧾 지금까지 쓴 내역이에요. 확인했으면 닫고 계속 여행하세요!',
+    heroKicker: 'SEOUL · DAY TRIP',
+    heroTitle: '오늘 경비로 서울 한 바퀴',
+    heroSub: '랜덤 경비를 0원에 맞추고, 미션을 채우면 완벽한 하루!',
+    ticketLabel: '오늘의 여행 티켓',
+    budget: '여행 경비',
+    reroll: '다시 뽑기',
+    rerollHint: '티켓을 눌러 새 경비·미션 뽑기',
+    missions: '오늘의 미션',
+    missionDone: '완료',
+    install: '앱 다운로드',
+    installSub: '무료 · 오프라인에서도',
+    playSolo: '혼자 여행 도전',
+    playSoloDesc: '랜덤 경비로 0원 맞추기',
+    playAI: 'AI 여행자와 1:1',
+    playAIDesc: '서로 다른 경비로 점수 대결',
+    playDuo: '친구와 같은 폰 1:1',
+    playDuoDesc: '가림막 넘기고 번갈아 플레이',
+    bestRecord: '최고 점수',
+    plays: '플레이',
+    zeroCount: '0원 성공',
+    howTo: '이렇게 해요',
+    how1: '랜덤 경비와 미션 3~4개를 받아요.',
+    how2: '지도에서 핫플을 골라 먹고, 사고, 타요. ? 가격은 사야 알 수 있어요.',
+    how3: '미션을 다 채우고 잔액을 0원에 가깝게! 영수증과 칭호가 나와요.',
+    start: '여행 시작',
+    back: '돌아가기',
+    home: '홈',
+    close: '닫기',
+    again: '한 번 더',
+    share: '공유하기',
+    copy: '복사',
+    copyHint: '길게 눌러 선택하고 복사하세요',
+    copied: '복사했어요!',
+    shareHint: '친구에게 오늘의 여행 결과를 보여주세요',
+    remaining: '남은 돈',
+    spent: '쓴 돈',
+    lowBudget: '잔액이 부족해요',
+    hiddenAsk: '가격은 비밀! 살까요?',
+    buy: '사기',
+    no: '그만두기',
+    hint: '물가 힌트',
+    hintLeft: '힌트 {n}회',
+    hintUsed: '힌트를 이미 썼어요',
+    hintReveal: '힌트! {name} = {price}',
+    hintNone: '여긴 숨은 가격이 없어요. 다른 곳에서 써보세요.',
+    hintAsk: '숨은 가격 하나를 콕 집어 알려드려요. 이번 판에 딱 1번!',
+    eventPick: '어떻게 할까요?',
+    finish: '여행 마치기',
+    finishConfirm: '여행을 마칠까요?',
+    finishConfirmSub: '남은 돈 {money}은 그대로 점수에 반영돼요.',
+    finishYes: '마치기',
+    finishNo: '더 다니기',
+    quit: '여행 그만두기',
+    quitConfirm: '지금 나가면 이번 여행은 기록되지 않아요.',
+    quitYes: '나가기',
+    tripDone: '여행 끝!',
+    stampDone: '여행 끝',
+    secretPrice: '숨은 가격',
+    receiptTitle: '서울 여행 영수증',
+    totalSpent: '합계',
+    gapZero: '0원까지',
+    missionsMet: '미션 달성',
+    score: '점수',
+    yourTrip: '내 여행',
+    rivalTrip: '상대 여행',
+    win: '이겼다!',
+    lose: '졌다…',
+    draw: '무승부',
+    p1done: '플레이어 1 여행 끝!',
+    p1sealed: '영수증을 봉인했어요. 폰을 플레이어 2에게 넘기세요.',
+    p2ready: '플레이어 2, 준비됐나요?',
+    p2go: '플레이어 2 시작',
+    p2warn: '플레이어 1의 경비와 영수증은 보이지 않아요.',
+    ranking: '오늘의 여행자 랭킹',
+    rankingSub: '내 기기 기록 기준',
+    rating: '별점 남기기',
+    ratingSub: '오늘 여행은 어떠셨나요?',
+    reviewPlaceholder: '한 줄 후기 (선택)',
+    submitReview: '남기기',
+    thanks: '고마워요!',
+    reviews: '여행자 후기',
+    noVoice: '이 기기에서는 말소리를 쓸 수 없어요.',
+    installAlready: '이미 앱으로 열고 있어요.',
+    installOk: '설치 완료! 홈 화면에서 열어보세요.',
+    installFail: '설치를 취소했어요.',
+    installClose: '확인',
+    installUrlHint: '주소: ',
+    language: '언어',
+    sound: '효과음',
+    voice: '말소리',
+    day: 'DAY 1',
+    mapTitle: '서울 미니 지도',
+    mapSub: '핫플을 눌러 들어가세요',
+    visited: '방문',
+    visitCount: '{n}곳 방문',
+    itemsN: '{n}개',
+    ride: '이동',
+    rideSub: '도보·지하철·버스·택시',
+    receipt: '영수증',
+    eventGot: '돌발 이벤트!',
+    free: '무료',
+    refund: '환급',
+    todayBest: '오늘 최고',
+    noBest: '아직 기록 없음',
+    spotAll: '서울 올패스',
+    catMeal: '식사',
+    catSnack: '카페·간식',
+    catExp: '체험·명소',
+    catSouvenir: '기념품',
+    mMeal: '식사 1회',
+    mSnack: '카페·간식 1회',
+    mSpot: '체험·명소 1회',
+    mSouvenir: '기념품 1개',
+    mRide: '대중교통 1회',
+    mSpots3: '서로 다른 핫플 3곳',
+    mMeal2: '식사 2회',
+    tNative: '서울 토박이 S',
+    tSaver: '가성비 장인',
+    tGhost: '통장 요정',
+    tRich: '지갑 지킴이',
+    tTourist: '주말 관광객',
+    tWalker: '서울 산책러',
+    gSplus: '완벽한 하루',
+    gS: '서울 장인',
+    gA: '좋은 하루',
+    gB: '아쉬운 하루',
+    gC: '다음엔 더!',
+    lobbyLine: '경비는 매 판 새로 뽑혀요',
+    solo: '혼자',
+    ai: 'AI 대결',
+    duo: '2P',
+    vs: 'VS',
+    blocked: '예산을 넘어요!',
+    rideDone: '이동 완료',
+    eventYes: '좋아요',
+    restart: '다시 하기',
+    resultSub: '영수증을 확인하세요',
+    spendAll: '딱 0원!',
+    over: '남았어요',
+    modesTitle: '플레이 방식'
+  },
+  en: {
+    appName: 'Seoul Day Trip',
+    tagline: 'How Much Korea?',
+    guideHome: '👇 Tap a play mode to start right away!',
+    guideMap: '🗺️ Tap a Seoul spot you want to visit!',
+    guideSpot: '❓ Hidden prices are revealed when you buy. Tap the green + to pick one!',
+    guideRide: '🚇 Choose how to get around and pay. Taxi price is a secret!',
+    guideEvent: '👇 Pick one option and it applies right away!',
+    guideFinish: '🧾 Check what is left, then tap End it!',
+    guideResult: '📸 Check your receipt below and leave a rating!',
+    guideHandover: '📱 Pass the phone to Player 2 and tap start!',
+    guideHint: '💡 Only one hint per trip!',
+    guideInstall: '📲 Add it to your home screen and it opens full screen like an app!',
+    guideReceipt: '🧾 Everything you have spent so far. Close it and keep traveling!',
+    heroKicker: 'SEOUL · DAY TRIP',
+    heroTitle: 'One day in Seoul, one random budget',
+    heroSub: 'Hit exactly 0 won and finish every mission for a perfect day.',
+    ticketLabel: "Today's travel ticket",
+    budget: 'Trip budget',
+    reroll: 'Reroll',
+    rerollHint: 'Tap the ticket for a new budget and missions',
+    missions: "Today's missions",
+    missionDone: 'Done',
+    install: 'Get the app',
+    installSub: 'Free · works offline',
+    playSolo: 'Solo trip',
+    playSoloDesc: 'Spend the random budget down to 0',
+    playAI: '1:1 vs AI traveler',
+    playAIDesc: 'Different budgets, compare scores',
+    playDuo: '1:1 on one phone',
+    playDuoDesc: 'Pass the phone, play in turns',
+    bestRecord: 'Best score',
+    plays: 'Plays',
+    zeroCount: 'Exact zeros',
+    howTo: 'How it works',
+    how1: 'Get a random budget and 3-4 missions.',
+    how2: 'Pick hotspots, eat, buy, ride. A ? price is only revealed when you buy.',
+    how3: 'Finish missions and land as close to 0 won as you can. Receipt and title await.',
+    start: 'Start the trip',
+    back: 'Back',
+    home: 'Home',
+    close: 'Close',
+    again: 'Play again',
+    share: 'Share',
+    copy: 'Copy',
+    copyHint: 'Press and hold to select and copy',
+    copied: 'Copied!',
+    shareHint: 'Show your trip to a friend',
+    remaining: 'Left',
+    spent: 'Spent',
+    lowBudget: 'Not enough left',
+    hiddenAsk: 'Price is a secret! Buy it?',
+    buy: 'Buy',
+    no: 'Skip',
+    hint: 'Price hint',
+    hintLeft: 'Hint ×{n}',
+    hintUsed: 'You already used the hint',
+    hintReveal: 'Hint! {name} = {price}',
+    hintNone: 'No hidden price here. Try another spot.',
+    hintAsk: 'I will reveal one hidden price. Just once per trip!',
+    eventPick: 'What do you do?',
+    finish: 'End the trip',
+    finishConfirm: 'End the trip now?',
+    finishConfirmSub: 'The {money} left counts straight into your score.',
+    finishYes: 'End it',
+    finishNo: 'Keep going',
+    quit: 'Quit trip',
+    quitConfirm: 'If you leave now, this trip is not recorded.',
+    quitYes: 'Leave',
+    tripDone: 'Trip complete!',
+    stampDone: 'TRIP DONE',
+    secretPrice: 'Secret price',
+    receiptTitle: 'Seoul trip receipt',
+    totalSpent: 'TOTAL',
+    gapZero: 'to 0 won',
+    missionsMet: 'Missions',
+    score: 'Score',
+    yourTrip: 'Your trip',
+    rivalTrip: 'Rival trip',
+    win: 'You win!',
+    lose: 'You lost…',
+    draw: 'Draw',
+    p1done: 'Player 1 is done!',
+    p1sealed: 'Receipt sealed. Hand the phone to Player 2.',
+    p2ready: 'Player 2, ready?',
+    p2go: 'Player 2 start',
+    p2warn: 'Player 1 budget and receipt stay hidden.',
+    ranking: "Today's traveler ranking",
+    rankingSub: 'Saved on this device',
+    rating: 'Rate this trip',
+    ratingSub: 'How was today?',
+    reviewPlaceholder: 'One-line review (optional)',
+    submitReview: 'Post',
+    thanks: 'Thank you!',
+    reviews: 'Traveler reviews',
+    noVoice: 'Voice is not available on this device.',
+    installAlready: 'You are already using the app.',
+    installOk: 'Installed! Open it from your home screen.',
+    installFail: 'Install cancelled.',
+    installClose: 'OK',
+    installUrlHint: 'Address: ',
+    language: 'Language',
+    sound: 'Sound',
+    voice: 'Voice',
+    day: 'DAY 1',
+    mapTitle: 'Seoul mini map',
+    mapSub: 'Tap a hotspot to step in',
+    visited: 'VISITED',
+    visitCount: '{n} spots',
+    itemsN: '{n} items',
+    ride: 'Transport',
+    rideSub: 'Walk · subway · bus · taxi',
+    receipt: 'Receipt',
+    eventGot: 'Random event!',
+    free: 'Free',
+    refund: 'Refund',
+    todayBest: 'Best today',
+    noBest: 'No record yet',
+    spotAll: 'Seoul all-pass',
+    catMeal: 'Meal',
+    catSnack: 'Cafe · snack',
+    catExp: 'Experience',
+    catSouvenir: 'Souvenir',
+    mMeal: 'Eat a meal ×1',
+    mSnack: 'Cafe or snack ×1',
+    mSpot: 'Experience or landmark ×1',
+    mSouvenir: 'Souvenir ×1',
+    mRide: 'Public transport ×1',
+    mSpots3: 'Visit 3 different spots',
+    mMeal2: 'Two meals',
+    tNative: 'Seoul Native S',
+    tSaver: 'Bargain Master',
+    tGhost: 'Bank Account Fairy',
+    tRich: 'Wallet Guardian',
+    tTourist: 'Weekend Tourist',
+    tWalker: 'Seoul Stroller',
+    gSplus: 'A perfect day',
+    gS: 'Seoul master',
+    gA: 'A good day',
+    gB: 'Almost there',
+    gC: 'Next time!',
+    lobbyLine: 'A new budget every round',
+    solo: 'Solo',
+    ai: 'vs AI',
+    duo: '2P',
+    vs: 'VS',
+    blocked: 'Over budget!',
+    rideDone: 'Ride taken',
+    eventYes: 'Yes',
+    restart: 'Play again',
+    resultSub: 'Check your receipt',
+    spendAll: 'Exactly 0!',
+    over: 'left',
+    modesTitle: 'Play mode'
+  },
+  ja: {
+    appName: 'ソウル一日旅行',
+    tagline: 'How Much Korea?',
+    guideHome: '👇 遊び方を選んで、すぐスタート！',
+    guideMap: '🗺️ 行きたいソウルの場所をタップ！',
+    guideSpot: '❓ 隠し価格は買うと分かります。緑の＋で選んでみよう！',
+    guideRide: '🚇 移動手段を選んで支払いましょう。タクシーは価格が秘密！',
+    guideEvent: '👇 1つ選ぶとすぐ反映されます！',
+    guideFinish: '🧾 残りを確認して「終える」を押そう！',
+    guideResult: '📸 下のレシートを確認して評価してね！',
+    guideHandover: '📱 スマホをプレイヤー2に渡してスタート！',
+    guideHint: '💡 ヒントはこの旅行で1回だけ！',
+    guideInstall: '📲 ホーム画面に追加するとアプリのように全画面で開きます！',
+    guideReceipt: '🧾 ここまでの支払いです。確認したら閉じて続けよう！',
+    heroKicker: 'SEOUL · DAY TRIP',
+    heroTitle: '今日の予算でソウル一周',
+    heroSub: 'ランダム予算を0ウォンに合わせ、ミッションを全部クリアしよう！',
+    ticketLabel: '今日の旅行チケット',
+    budget: '旅行予算',
+    reroll: '引き直す',
+    rerollHint: 'チケットを押して予算とミッションを引き直す',
+    missions: '今日のミッション',
+    missionDone: '達成',
+    install: 'アプリを入れる',
+    installSub: '無料・オフラインでも',
+    playSolo: 'ひとり旅チャレンジ',
+    playSoloDesc: 'ランダム予算を0に合わせる',
+    playAI: 'AI旅行者と1:1',
+    playAIDesc: '違う予算でスコア対決',
+    playDuo: '同じスマホで1:1',
+    playDuoDesc: '目隠しを挟んで交代プレイ',
+    bestRecord: '最高スコア',
+    plays: 'プレイ',
+    zeroCount: '0ウォン成功',
+    howTo: '遊び方',
+    how1: 'ランダム予算とミッション3〜4個を受け取ります。',
+    how2: '地図でスポットを選んで食べて買って乗ります。?の価格は買うまで秘密。',
+    how3: 'ミッションを全部やって残金を0に近づけて！レシートと称号が出ます。',
+    start: '旅行スタート',
+    back: '戻る',
+    home: 'ホーム',
+    close: '閉じる',
+    again: 'もう一回',
+    share: '共有',
+    copy: 'コピー',
+    copyHint: '長押しで選択してコピー',
+    copied: 'コピーしました！',
+    shareHint: '友達に今日の旅行を見せよう',
+    remaining: '残り',
+    spent: '使った',
+    lowBudget: '残金が足りません',
+    hiddenAsk: '価格は秘密！買いますか？',
+    buy: '買う',
+    no: 'やめる',
+    hint: '物価ヒント',
+    hintLeft: 'ヒント{n}回',
+    hintUsed: 'ヒントはもう使いました',
+    hintReveal: 'ヒント！{name} = {price}',
+    hintNone: 'ここに隠し価格はありません。別の場所でどうぞ。',
+    hintAsk: '隠し価格を1つ教えます。1旅行に1回だけ！',
+    eventPick: 'どうしますか？',
+    finish: '旅行を終える',
+    finishConfirm: '旅行を終えますか？',
+    finishConfirmSub: '残り{money}はそのままスコアに入ります。',
+    finishYes: '終える',
+    finishNo: 'まだ歩く',
+    quit: '旅行をやめる',
+    quitConfirm: '今出ると今回の旅行は記録されません。',
+    quitYes: '出る',
+    tripDone: '旅行終了！',
+    stampDone: '旅行終了',
+    secretPrice: '隠し価格',
+    receiptTitle: 'ソウル旅行レシート',
+    totalSpent: '合計',
+    gapZero: '0ウォンまで',
+    missionsMet: 'ミッション',
+    score: 'スコア',
+    yourTrip: '自分の旅行',
+    rivalTrip: '相手の旅行',
+    win: '勝った！',
+    lose: '負けた…',
+    draw: '引き分け',
+    p1done: 'プレイヤー1終了！',
+    p1sealed: 'レシートを封をしました。スマホをプレイヤー2へ。',
+    p2ready: 'プレイヤー2、準備はいい？',
+    p2go: 'プレイヤー2スタート',
+    p2warn: 'プレイヤー1の予算とレシートは見えません。',
+    ranking: '今日の旅行者ランキング',
+    rankingSub: 'この端末の記録',
+    rating: '評価する',
+    ratingSub: '今日の旅行はどうでしたか？',
+    reviewPlaceholder: '一言レビュー（任意）',
+    submitReview: '投稿',
+    thanks: 'ありがとう！',
+    reviews: '旅行者の声',
+    noVoice: 'この端末では音声を使えません。',
+    installAlready: 'すでにアプリで開いています。',
+    installOk: 'インストール完了！ホーム画面から開けます。',
+    installFail: 'インストールをキャンセルしました。',
+    installClose: 'OK',
+    installUrlHint: 'アドレス: ',
+    language: '言語',
+    sound: '効果音',
+    voice: '音声',
+    day: 'DAY 1',
+    mapTitle: 'ソウルミニ地図',
+    mapSub: 'スポットを押して入る',
+    visited: '訪問',
+    visitCount: '{n}か所',
+    itemsN: '{n}個',
+    ride: '移動',
+    rideSub: '徒歩・地下鉄・バス・タクシー',
+    receipt: 'レシート',
+    eventGot: 'ハプニング！',
+    free: '無料',
+    refund: '返金',
+    todayBest: '今日の最高',
+    noBest: '記録なし',
+    spotAll: 'ソウル全制覇',
+    catMeal: '食事',
+    catSnack: 'カフェ・軽食',
+    catExp: '体験・名所',
+    catSouvenir: 'お土産',
+    mMeal: '食事1回',
+    mSnack: 'カフェ・軽食1回',
+    mSpot: '体験・名所1回',
+    mSouvenir: 'お土産1個',
+    mRide: '公共交通1回',
+    mSpots3: '別々のスポット3か所',
+    mMeal2: '食事2回',
+    tNative: 'ソウル生まれのS',
+    tSaver: 'コスパ職人',
+    tGhost: '通帳の妖精',
+    tRich: '財布の番人',
+    tTourist: '週末観光客',
+    tWalker: 'ソウル散歩人',
+    gSplus: '完璧な一日',
+    gS: 'ソウルの達人',
+    gA: 'いい一日',
+    gB: 'あと少し',
+    gC: '次こそ！',
+    lobbyLine: '予算は毎回引き直し',
+    solo: 'ひとり',
+    ai: 'AI対決',
+    duo: '2P',
+    vs: 'VS',
+    blocked: '予算オーバー！',
+    rideDone: '移動完了',
+    eventYes: 'はい',
+    restart: 'もう一度',
+    resultSub: 'レシートを確認',
+    spendAll: 'ちょうど0！',
+    over: '残り',
+    modesTitle: 'プレイ方法'
+  },
+  es: {
+    appName: 'Un día en Seúl',
+    tagline: 'How Much Korea?',
+    guideHome: '👇 ¡Toca un modo de juego y empieza ya!',
+    guideMap: '🗺️ ¡Toca un lugar de Seúl que quieras visitar!',
+    guideSpot: '❓ El precio oculto se revela al comprar. ¡Toca el + verde y elige!',
+    guideRide: '🚇 Elige cómo moverte y paga. ¡El taxi es un precio secreto!',
+    guideEvent: '👇 ¡Elige una opción y se aplica al momento!',
+    guideFinish: '🧾 Revisa lo que queda y toca Terminar.',
+    guideResult: '📸 ¡Mira tu recibo y deja una valoración!',
+    guideHandover: '📱 Pasa el móvil al jugador 2 y toca empezar.',
+    guideHint: '💡 ¡Solo una pista por viaje!',
+    guideInstall: '📲 Añádela a tu pantalla de inicio y se abre a pantalla completa.',
+    guideReceipt: '🧾 Todo lo gastado hasta ahora. ¡Ciérralo y sigue el viaje!',
+    heroKicker: 'SEOUL · DAY TRIP',
+    heroTitle: 'Un día en Seúl con un presupuesto al azar',
+    heroSub: 'Llega a 0 wones y completa las misiones para un día perfecto.',
+    ticketLabel: 'Billete de hoy',
+    budget: 'Presupuesto',
+    reroll: 'Volver a tirar',
+    rerollHint: 'Toca el billete para nuevo presupuesto y misiones',
+    missions: 'Misiones de hoy',
+    missionDone: 'Hecho',
+    install: 'Descargar la app',
+    installSub: 'Gratis · funciona sin conexión',
+    playSolo: 'Viaje en solitario',
+    playSoloDesc: 'Gasta el presupuesto hasta 0',
+    playAI: '1:1 contra viajero IA',
+    playAIDesc: 'Presupuestos distintos, compara puntos',
+    playDuo: '1:1 en un móvil',
+    playDuoDesc: 'Pasa el móvil y juega por turnos',
+    bestRecord: 'Mejor puntuación',
+    plays: 'Partidas',
+    zeroCount: 'Ceros exactos',
+    howTo: 'Cómo se juega',
+    how1: 'Recibes un presupuesto al azar y 3-4 misiones.',
+    how2: 'Elige lugares, come, compra y muévete. El precio ? se revela al comprar.',
+    how3: 'Cumple las misiones y acércate a 0 wones. Recibo y título al final.',
+    start: 'Empezar el viaje',
+    back: 'Atrás',
+    home: 'Inicio',
+    close: 'Cerrar',
+    again: 'Otra vez',
+    share: 'Compartir',
+    copy: 'Copiar',
+    copyHint: 'Mantén pulsado para seleccionar y copiar',
+    copied: '¡Copiado!',
+    shareHint: 'Muestra tu viaje a un amigo',
+    remaining: 'Queda',
+    spent: 'Gastado',
+    lowBudget: 'No alcanza',
+    hiddenAsk: '¡El precio es secreto! ¿Lo compras?',
+    buy: 'Comprar',
+    no: 'Pasar',
+    hint: 'Pista de precio',
+    hintLeft: 'Pista ×{n}',
+    hintUsed: 'Ya usaste la pista',
+    hintReveal: '¡Pista! {name} = {price}',
+    hintNone: 'Aquí no hay precios ocultos. Prueba en otro lugar.',
+    hintAsk: 'Revelaré un precio oculto. ¡Solo una vez por viaje!',
+    eventPick: '¿Qué haces?',
+    finish: 'Terminar el viaje',
+    finishConfirm: '¿Terminar el viaje?',
+    finishConfirmSub: 'Los {money} que quedan cuentan en tu puntuación.',
+    finishYes: 'Terminar',
+    finishNo: 'Seguir',
+    quit: 'Abandonar',
+    quitConfirm: 'Si sales ahora, este viaje no se guarda.',
+    quitYes: 'Salir',
+    tripDone: '¡Viaje terminado!',
+    stampDone: 'FIN DEL VIAJE',
+    secretPrice: 'Precio secreto',
+    receiptTitle: 'Recibo del viaje',
+    totalSpent: 'TOTAL',
+    gapZero: 'hasta 0',
+    missionsMet: 'Misiones',
+    score: 'Puntos',
+    yourTrip: 'Tu viaje',
+    rivalTrip: 'Viaje rival',
+    win: '¡Ganaste!',
+    lose: 'Perdiste…',
+    draw: 'Empate',
+    p1done: '¡Jugador 1 terminó!',
+    p1sealed: 'Recibo sellado. Pasa el móvil al jugador 2.',
+    p2ready: 'Jugador 2, ¿listo?',
+    p2go: 'Jugador 2 empieza',
+    p2warn: 'El presupuesto y recibo del jugador 1 quedan ocultos.',
+    ranking: 'Ranking de viajeros de hoy',
+    rankingSub: 'Guardado en este dispositivo',
+    rating: 'Puntuar el viaje',
+    ratingSub: '¿Qué tal hoy?',
+    reviewPlaceholder: 'Reseña en una línea (opcional)',
+    submitReview: 'Publicar',
+    thanks: '¡Gracias!',
+    reviews: 'Reseñas de viajeros',
+    noVoice: 'La voz no está disponible en este dispositivo.',
+    installAlready: 'Ya estás usando la app.',
+    installOk: '¡Instalada! Ábrela desde tu pantalla de inicio.',
+    installFail: 'Instalación cancelada.',
+    installClose: 'OK',
+    installUrlHint: 'Dirección: ',
+    language: 'Idioma',
+    sound: 'Sonido',
+    voice: 'Voz',
+    day: 'DÍA 1',
+    mapTitle: 'Mini mapa de Seúl',
+    mapSub: 'Toca un lugar para entrar',
+    visited: 'VISITADO',
+    visitCount: '{n} lugares',
+    itemsN: '{n} cosas',
+    ride: 'Transporte',
+    rideSub: 'A pie · metro · bus · taxi',
+    receipt: 'Recibo',
+    eventGot: '¡Evento!',
+    free: 'Gratis',
+    refund: 'Reembolso',
+    todayBest: 'Mejor de hoy',
+    noBest: 'Sin récord',
+    spotAll: 'Seúl completo',
+    catMeal: 'Comida',
+    catSnack: 'Café · aperitivo',
+    catExp: 'Experiencia',
+    catSouvenir: 'Recuerdo',
+    mMeal: 'Comer 1 vez',
+    mSnack: 'Café o aperitivo ×1',
+    mSpot: 'Experiencia o lugar ×1',
+    mSouvenir: 'Recuerdo ×1',
+    mRide: 'Transporte público ×1',
+    mSpots3: 'Visitar 3 lugares distintos',
+    mMeal2: 'Dos comidas',
+    tNative: 'Nativo de Seúl S',
+    tSaver: 'Maestro del ahorro',
+    tGhost: 'Hada del banco',
+    tRich: 'Guardián de la cartera',
+    tTourist: 'Turista de fin de semana',
+    tWalker: 'Paseante de Seúl',
+    gSplus: 'Un día perfecto',
+    gS: 'Maestro de Seúl',
+    gA: 'Buen día',
+    gB: 'Casi',
+    gC: '¡La próxima!',
+    lobbyLine: 'Un presupuesto nuevo cada partida',
+    solo: 'Solo',
+    ai: 'vs IA',
+    duo: '2P',
+    vs: 'VS',
+    blocked: '¡Presupuesto superado!',
+    rideDone: 'Viaje hecho',
+    eventYes: 'Sí',
+    restart: 'Jugar otra vez',
+    resultSub: 'Mira tu recibo',
+    spendAll: '¡Exacto 0!',
+    over: 'sobran',
+    modesTitle: 'Modo de juego'
+  }
+};
+
+/* ---------------- spots ---------------- */
+var SPOTS = [
+  {
+    id: 'gb', emoji: '🏯', color: '#b4562f',
+    name: { ko: '경복궁', en: 'Gyeongbokgung', ja: '景福宮', es: 'Gyeongbokgung' },
+    sub: { ko: '입장권·한복·궁중 다과', en: 'Tickets, hanbok, royal tea', ja: '入場券・韓服・宮中茶菓', es: 'Entradas, hanbok, té real' },
+    items: [
+      { id: 'gb-ticket', emoji: '🎫', cat: 'exp', price: 3000, n: { ko: '입장권', en: 'Admission ticket', ja: '入場券', es: 'Entrada' } },
+      { id: 'gb-hanbok', emoji: '👘', cat: 'exp', price: 15000, n: { ko: '한복 대여', en: 'Hanbok rental', ja: '韓服レンタル', es: 'Alquiler de hanbok' } },
+      { id: 'gb-tea', emoji: '🍵', cat: 'snack', price: 8000, n: { ko: '궁중 다과', en: 'Royal tea set', ja: '宮中茶菓', es: 'Té real' } },
+      { id: 'gb-postcard', emoji: '✉️', cat: 'souvenir', price: 2000, n: { ko: '궁궐 엽서 세트', en: 'Palace postcards', ja: '宮殿ポストカード', es: 'Postales del palacio' } },
+      { id: 'gb-doll', emoji: '💂', cat: 'souvenir', price: 12000, n: { ko: '수문장 인형', en: 'Guard doll', ja: '守門将の人形', es: 'Muñeco de guardia' } }
+    ]
+  },
+  {
+    id: 'gj', emoji: '🥟', color: '#c96a1f',
+    name: { ko: '광장시장', en: 'Gwangjang Market', ja: '広蔵市場', es: 'Mercado Gwangjang' },
+    sub: { ko: '빈대떡·마약김밥·육회', en: 'Pancakes, gimbap, tartare', ja: 'ピンデトック・キンパ・ユッケ', es: 'Tortitas, gimbap, tartar' },
+    items: [
+      { id: 'gj-bindae', emoji: '🥞', cat: 'meal', price: 4000, n: { ko: '빈대떡', en: 'Bindaetteok pancake', ja: 'ピンデトック', es: 'Tortita bindaetteok' } },
+      { id: 'gj-kimbap', emoji: '🍙', cat: 'meal', price: 3000, n: { ko: '마약김밥', en: 'Addictive gimbap', ja: '麻薬キンパ', es: 'Gimbap adictivo' } },
+      { id: 'gj-yukhoe', emoji: '🥩', cat: 'meal', price: 15000, n: { ko: '육회', en: 'Beef tartare', ja: 'ユッケ', es: 'Tartar de ternera' } },
+      { id: 'gj-tteok', emoji: '🌶️', cat: 'snack', price: 4000, n: { ko: '떡볶이', en: 'Tteokbokki', ja: 'トッポッキ', es: 'Tteokbokki' } },
+      { id: 'gj-sikhye', emoji: '🥤', cat: 'snack', price: 2000, n: { ko: '식혜', en: 'Sikhye rice drink', ja: '食醯', es: 'Bebida sikhye' } }
+    ]
+  },
+  {
+    id: 'hd', emoji: '☕', color: '#8a5a3b',
+    name: { ko: '홍대·연남 카페', en: 'Hongdae & Yeonnam cafes', ja: '弘大・延南カフェ', es: 'Cafés de Hongdae' },
+    sub: { ko: '아메리카노·소금빵·빙수', en: 'Americano, salt bread, bingsu', ja: 'アメリカーノ・ソルトパン・かき氷', es: 'Americano, pan de sal, bingsu' },
+    items: [
+      { id: 'hd-americano', emoji: '☕', cat: 'snack', price: 4500, n: { ko: '아메리카노', en: 'Americano', ja: 'アメリカーノ', es: 'Americano' } },
+      { id: 'hd-saltbread', emoji: '🥐', cat: 'snack', price: 4000, n: { ko: '소금빵', en: 'Salt bread', ja: 'ソルトパン', es: 'Pan de sal' } },
+      { id: 'hd-bingsu', emoji: '🍧', cat: 'snack', price: 12000, n: { ko: '빙수', en: 'Bingsu shaved ice', ja: 'かき氷', es: 'Bingsu' } },
+      { id: 'hd-goods', emoji: '🧸', cat: 'souvenir', price: 9000, n: { ko: '캐릭터 굿즈', en: 'Character goods', ja: 'キャラクターグッズ', es: 'Artículos de personajes' } },
+      { id: 'hd-latte', emoji: '🥛', cat: 'snack', price: 5000, n: { ko: '카페라떼', en: 'Cafe latte', ja: 'カフェラテ', es: 'Latte' } }
+    ]
+  },
+  {
+    id: 'md', emoji: '🏪', color: '#2f7d5a',
+    name: { ko: '명동 편의점', en: 'Myeongdong convenience store', ja: '明洞コンビニ', es: 'Tienda de Myeongdong' },
+    sub: { ko: '컵라면·바나나우유·마스크팩', en: 'Cup ramen, banana milk, masks', ja: 'カップ麺・バナナ牛乳・マスク', es: 'Ramen, leche, mascarillas' },
+    items: [
+      { id: 'md-ramen', emoji: '🍜', cat: 'meal', price: 1500, n: { ko: '컵라면', en: 'Cup ramen', ja: 'カップラーメン', es: 'Ramen instantáneo' } },
+      { id: 'md-banana', emoji: '🍌', cat: 'snack', price: 2000, n: { ko: '바나나우유', en: 'Banana milk', ja: 'バナナ牛乳', es: 'Leche de plátano' } },
+      { id: 'md-mask', emoji: '🧴', cat: 'souvenir', price: 3000, n: { ko: '마스크팩', en: 'Sheet mask', ja: 'マスクパック', es: 'Mascarilla' } },
+      { id: 'md-gimbap', emoji: '🔺', cat: 'meal', price: 2000, n: { ko: '삼각김밥', en: 'Triangle gimbap', ja: '三角キンパ', es: 'Gimbap triangular' } },
+      { id: 'md-ice', emoji: '🍦', cat: 'snack', price: 2500, n: { ko: '아이스크림', en: 'Ice cream', ja: 'アイスクリーム', es: 'Helado' } }
+    ]
+  },
+  {
+    id: 'ns', emoji: '🗼', color: '#4a72a8',
+    name: { ko: '남산타워', en: 'Namsan Tower', ja: '南山タワー', es: 'Torre Namsan' },
+    sub: { ko: '케이블카·전망대·자물쇠', en: 'Cable car, deck, padlocks', ja: 'ケーブルカー・展望台・錠前', es: 'Teleférico, mirador, candados' },
+    items: [
+      { id: 'ns-cable', emoji: '🚡', cat: 'exp', price: 11000, n: { ko: '케이블카', en: 'Cable car', ja: 'ケーブルカー', es: 'Teleférico' } },
+      { id: 'ns-deck', emoji: '🔭', cat: 'exp', price: 16000, n: { ko: '전망대 입장', en: 'Observatory deck', ja: '展望台入場', es: 'Mirador' } },
+      { id: 'ns-lock', emoji: '🔒', cat: 'souvenir', price: 8000, n: { ko: '사랑의 자물쇠', en: 'Love padlock', ja: '愛の錠前', es: 'Candado del amor' } },
+      { id: 'ns-popcorn', emoji: '🍿', cat: 'snack', price: 5000, n: { ko: '팝콘', en: 'Popcorn', ja: 'ポップコーン', es: 'Palomitas' } },
+      { id: 'ns-photo', emoji: '📸', cat: 'exp', price: 6000, n: { ko: '인생네컷', en: 'Photo booth', ja: '人生4カット', es: 'Fotos de cabina' } }
+    ]
+  },
+  {
+    id: 'hg', emoji: '🍜', color: '#1f7a8c',
+    name: { ko: '한강 공원', en: 'Hangang Park', ja: '漢江公園', es: 'Parque del Han' },
+    sub: { ko: '한강 라면·치킨·따릉이', en: 'Ramen, chicken, bikes', ja: '漢江ラーメン・チキン・自転車', es: 'Ramen, pollo, bicis' },
+    items: [
+      { id: 'hg-ramen', emoji: '🍜', cat: 'meal', price: 4500, n: { ko: '한강 라면', en: 'Hangang ramen', ja: '漢江ラーメン', es: 'Ramen del Han' } },
+      { id: 'hg-chicken', emoji: '🍗', cat: 'meal', price: 20000, n: { ko: '반반 치킨', en: 'Half-half chicken', ja: 'ハーフ＆ハーフチキン', es: 'Pollo mitad y mitad' } },
+      { id: 'hg-mat', emoji: '🧺', cat: 'souvenir', price: 6000, n: { ko: '돗자리', en: 'Picnic mat', ja: 'レジャーシート', es: 'Manta de picnic' } },
+      { id: 'hg-bike', emoji: '🚲', cat: 'exp', price: 3000, n: { ko: '따릉이 1시간', en: 'Ttareungyi bike 1h', ja: 'タルンイ自転車1時間', es: 'Bici Ttareungyi 1h' } },
+      { id: 'hg-beer', emoji: '🍺', cat: 'snack', price: 4000, n: { ko: '캔맥주', en: 'Canned beer', ja: '缶ビール', es: 'Cerveza en lata' } }
+    ]
+  }
+];
+
+var RIDES = [
+  { id: 'walk', emoji: '🚶', price: 0, n: { ko: '도보', en: 'Walk', ja: '徒歩', es: 'A pie' } },
+  { id: 'subway', emoji: '🚇', price: 1500, n: { ko: '지하철', en: 'Subway', ja: '地下鉄', es: 'Metro' } },
+  { id: 'bus', emoji: '🚌', price: 1500, n: { ko: '버스', en: 'Bus', ja: 'バス', es: 'Autobús' } },
+  { id: 'taxi', emoji: '🚕', price: 0, hidden: true, n: { ko: '택시', en: 'Taxi', ja: 'タクシー', es: 'Taxi' } }
+];
+
+/* ---------------- missions ---------------- */
+var MISSION_DEFS = {
+  meal1: { ico: '🍚', label: 'mMeal', test: function (g) { return countCat(g, 'meal') >= 1; } },
+  snack1: { ico: '☕', label: 'mSnack', test: function (g) { return countCat(g, 'snack') >= 1; } },
+  spot1: { ico: '🎟️', label: 'mSpot', test: function (g) { return countCat(g, 'exp') >= 1; } },
+  souvenir1: { ico: '🎁', label: 'mSouvenir', test: function (g) { return countCat(g, 'souvenir') >= 1; } },
+  ride1: { ico: '🚇', label: 'mRide', test: function (g) { return countCat(g, 'ride') >= 1; } },
+  spots3: { ico: '🗺️', label: 'mSpots3', test: function (g) { return spotsVisited(g) >= 3; } },
+  meal2: { ico: '🍱', label: 'mMeal2', test: function (g) { return countCat(g, 'meal') >= 2; } }
+};
+
+/* ---------------- random Seoul events ---------------- */
+var EVENTS = [
+  {
+    id: 'rain', emoji: '☔',
+    title: { ko: '갑자기 소나기!', en: 'Sudden downpour!', ja: '突然の通り雨！', es: '¡Lluvia repentina!' },
+    desc: { ko: '우산이 없어요. 어떻게 할까요?', en: 'You have no umbrella. What now?', ja: '傘がありません。どうする？', es: 'No tienes paraguas. ¿Qué haces?' },
+    opts: [
+      { label: { ko: '우산 사기', en: 'Buy an umbrella', ja: '傘を買う', es: 'Comprar paraguas' }, cost: 5000, name: { ko: '우산', en: 'Umbrella', ja: '傘', es: 'Paraguas' } },
+      { label: { ko: '카페 대피', en: 'Hide in a cafe', ja: 'カフェで雨宿り', es: 'Refugiarse en un café' }, cost: 4500, cat: 'snack', freeItem: 'hd-americano' }
+    ]
+  },
+  {
+    id: 'market', emoji: '🎁',
+    title: { ko: '광장시장 이모님!', en: 'The market auntie!', ja: '市場のおばちゃん！', es: '¡La tía del mercado!' },
+    desc: { ko: '단골이라 2,000원을 깎아주신대요.', en: 'She says you are a regular: 2,000 off.', ja: '常連だから2,000ウォンまけてくれるって。', es: 'Dice que eres cliente fiel: 2.000 menos.' },
+    opts: [
+      { label: { ko: '2,000원 할인 받기', en: 'Take 2,000 off', ja: '2,000ウォン割引', es: 'Aceptar 2.000 de descuento' }, refund: 2000 },
+      { label: { ko: '마약김밥 서비스!', en: 'Free gimbap instead!', ja: '麻薬キンパをサービス！', es: '¡Gimbap gratis!' }, cost: 0, cat: 'meal', freeItem: 'gj-kimbap' }
+    ]
+  },
+  {
+    id: 'transfer', emoji: '🚇',
+    title: { ko: '환승 무료 찬스!', en: 'Free transfer chance!', ja: '乗り換え無料チャンス！', es: '¡Transbordo gratis!' },
+    desc: { ko: '지금 한 번, 공짜로 이동할 수 있어요.', en: 'One free ride, right now.', ja: '今だけ一度、無料で移動できます。', es: 'Un viaje gratis, ahora mismo.' },
+    opts: [
+      { label: { ko: '지하철 무료 탑승', en: 'Free subway ride', ja: '地下鉄に無料乗車', es: 'Metro gratis' }, cost: 0, cat: 'ride', freeItem: 'subway' },
+      { label: { ko: '따릉이 무료 대여', en: 'Free bike rental', ja: '自転車を無料レンタル', es: 'Bici gratis' }, cost: 0, cat: 'exp', freeItem: 'hg-bike' }
+    ]
+  },
+  {
+    id: 'cashback', emoji: '💳',
+    title: { ko: '카드 캐시백!', en: 'Card cashback!', ja: 'カードキャッシュバック！', es: '¡Devolución de la tarjeta!' },
+    desc: { ko: '오늘 쓴 돈의 5%가 돌아왔어요.', en: '5% of what you spent came back.', ja: '今日使ったお金の5%が戻ってきました。', es: 'Volvió el 5% de lo gastado.' },
+    opts: [
+      { label: { ko: '확인', en: 'Collect', ja: '受け取る', es: 'Cobrar' }, cashback: true }
+    ]
+  },
+  {
+    id: 'photo', emoji: '📸',
+    title: { ko: '인생네컷 발견!', en: 'Photo booth spotted!', ja: '人生4カット発見！', es: '¡Cabina de fotos!' },
+    desc: { ko: '서울 여행 기념 사진, 찍을까요?', en: 'A souvenir photo of the trip?', ja: '旅行記念の写真、撮る？', es: '¿Una foto de recuerdo?' },
+    opts: [
+      { label: { ko: '찍기', en: 'Take the photo', ja: '撮る', es: 'Hacer la foto' }, cost: 6000, cat: 'exp', freeItem: 'ns-photo' },
+      { label: { ko: '지나가기', en: 'Walk past', ja: '通り過ぎる', es: 'Pasar' }, cost: 0 }
+    ]
+  },
+  {
+    id: 'lost', emoji: '🧭',
+    title: { ko: '길을 잃었어요!', en: 'You are lost!', ja: '道に迷った！', es: '¡Te perdiste!' },
+    desc: { ko: '택시를 타면 남산까지 금방이래요.', en: 'A taxi gets you to Namsan fast.', ja: 'タクシーなら南山まですぐだって。', es: 'Un taxi te lleva rápido a Namsan.' },
+    opts: [
+      { label: { ko: '택시 타기 (+4,000원)', en: 'Take a taxi (+4,000)', ja: 'タクシーに乗る（+4,000）', es: 'Tomar taxi (+4.000)' }, cost: 4000, cat: 'ride', freeItem: 'taxi' },
+      { label: { ko: '지도 보며 걷기', en: 'Walk with the map', ja: '地図を見て歩く', es: 'Caminar con el mapa' }, cost: 0 }
+    ]
+  }
+];
+
+/* ---------------- titles ---------------- */
+var TITLES = [
+  { key: 'tNative', test: function (r) { return r.remaining === 0 && r.missed === 0 && r.spots >= 4; } },
+  { key: 'tSaver', test: function (r) { return r.missed === 0 && r.remaining <= 3000; } },
+  { key: 'tGhost', test: function (r) { return r.remaining === 0; } },
+  { key: 'tRich', test: function (r) { return r.remaining >= 30000; } },
+  { key: 'tTourist', test: function (r) { return r.met <= 1; } },
+  { key: 'tWalker', test: function () { return true; } }
+];
+
+/* ---------------- AI travelers ---------------- */
+var TRAVELERS = [
+  { name: '민지', avatar: '🧢', skill: 0.88 },
+  { name: '루카', avatar: '🎒', skill: 0.72 },
+  { name: '소피', avatar: '🕶️', skill: 0.62 },
+  { name: '하루', avatar: '📷', skill: 0.52 },
+  { name: '데니', avatar: '🍜', skill: 0.68 }
+];
+
+/* ---------------- local ranking seeds ---------------- */
+var RANK_SEED = [
+  { name: '서울토박이', score: 9800, budget: 74500, left: 0, avatar: '🏯' },
+  { name: '탕진잼', score: 8600, budget: 92000, left: 500, avatar: '🔥' },
+  { name: '김여행', score: 7400, budget: 61000, left: 2000, avatar: '🎒' },
+  { name: '루카', score: 6100, budget: 118000, left: 6000, avatar: '🧢' },
+  { name: '소피', score: 4200, budget: 53500, left: 9500, avatar: '🕶️' }
+];
+
+/* ---------------- reviews (seed) ---------------- */
+var SEED_REVIEWS = {
+  ko: [
+    { name: '유키', flag: '🇯🇵', stars: 5, text: '딱 0원 맞췄을 때 짜릿해요! 영수증도 귀엽고요.' },
+    { name: '마르코', flag: '🇪🇸', stars: 5, text: '서울 물가를 게임으로 배우네요. 광장시장 또 가고 싶다.' },
+    { name: 'Amy', flag: '🇺🇸', stars: 4, text: '2분이면 한 판. 지하철 타는 것도 잊지 마세요!' }
+  ],
+  en: [
+    { name: 'Yuki', flag: '🇯🇵', stars: 5, text: 'Hitting exactly 0 won is such a rush. The receipt is adorable.' },
+    { name: 'Marco', flag: '🇪🇸', stars: 5, text: 'I learned Seoul prices by playing. Gwangjang again, please.' },
+    { name: 'Amy', flag: '🇺🇸', stars: 4, text: 'One round takes two minutes. Do not forget transport!' }
+  ],
+  ja: [
+    { name: 'ユキ', flag: '🇯🇵', stars: 5, text: 'ぴったり0ウォンに合った時の爽快感！レシートもかわいい。' },
+    { name: 'マルコ', flag: '🇪🇸', stars: 5, text: 'ソウルの物価がゲームで覚えられます。広蔵市場また行きたい。' },
+    { name: 'エイミー', flag: '🇺🇸', stars: 4, text: '1回2分。移動費を忘れずに！' }
+  ],
+  es: [
+    { name: 'Yuki', flag: '🇯🇵', stars: 5, text: 'Llegar a 0 wones exactos es adrenalina pura. El recibo es monísimo.' },
+    { name: 'Marco', flag: '🇪🇸', stars: 5, text: 'Aprendí los precios de Seúl jugando. ¡Otra vez a Gwangjang!' },
+    { name: 'Amy', flag: '🇺🇸', stars: 4, text: 'Una partida son dos minutos. ¡No olvides el transporte!' }
+  ]
+};
+
+/* ---------------- house ads (language-linked) ---------------- */
+var ADS = {
+  ko: [
+    { title: '배틀링고 영어 배틀', desc: '실시간 영어 배틀! 친구·AI와 단어 대결', cta: '플레이', host: 'battlelingo.com', url: 'https://battlelingo.com', ico: '⚔️' },
+    { title: '영고 · 플레이온', desc: '초중고 영어 게임 학습 플랫폼 영고', cta: '둘러보기', host: 'younggo.kr', url: 'https://younggo.kr/', ico: '🎓' }
+  ],
+  en: [
+    { title: 'BattleLingo Korean', desc: 'Learn Korean by battling players worldwide', cta: 'Play now', host: 'battlelingo.com', url: 'https://battlelingo.com', ico: '⚔️' },
+    { title: 'MalmunClick', desc: 'Speak Korean from your first click', cta: 'Open', host: 'malmoonclick.com', url: 'https://malmoonclick.com', ico: '💬' }
+  ],
+  ja: [
+    { title: 'BattleLingo Korean', desc: '世界中のプレイヤーと韓国語バトル', cta: 'プレイ', host: 'battlelingo.com', url: 'https://battlelingo.com', ico: '⚔️' },
+    { title: 'MalmunClick', desc: 'クリックから始める韓国語スピーキング', cta: '開く', host: 'malmoonclick.com', url: 'https://malmoonclick.com', ico: '💬' }
+  ],
+  es: [
+    { title: 'BattleLingo Coreano', desc: 'Aprende coreano compitiendo con jugadores', cta: 'Jugar', host: 'battlelingo.com', url: 'https://battlelingo.com', ico: '⚔️' },
+    { title: 'MalmunClick', desc: 'Habla coreano desde el primer clic', cta: 'Abrir', host: 'malmoonclick.com', url: 'https://malmoonclick.com', ico: '💬' }
+  ]
+};
+
+/* ---------------- install guide ---------------- */
+var INSTALL_GUIDE = {
+  ko: {
+    title: '서울 하루 여행 앱 설치',
+    lead: '홈 화면에 추가하면 전체 화면으로 열리고, 인터넷 없이도 여행할 수 있어요.',
+    ios: ['Safari 아래쪽 공유 버튼(⬆️ 네모)을 누르세요.', '아래로 내려 “홈 화면에 추가”를 누르세요.', '오른쪽 위 “추가”를 누르면 홈 화면에 아이콘이 생깁니다.'],
+    and: ['Chrome 오른쪽 위 메뉴(⋮)를 누르세요.', '“앱 설치” 또는 “홈 화면에 추가”를 누르세요.', '“설치”를 누르면 홈 화면에 아이콘이 생깁니다.'],
+    app: ['지금은 다른 앱 안의 브라우저예요. 오른쪽 위 메뉴(⋮ 또는 ⋯)를 누르세요.', '“브라우저로 열기”(Safari·Chrome)를 고르세요.', '진짜 브라우저에서 “앱 다운로드”를 다시 누르면 설치됩니다.']
+  },
+  en: {
+    title: 'Install Seoul Day Trip',
+    lead: 'Add it to your home screen — it opens full screen and works without internet.',
+    ios: ['Tap the Share button at the bottom of Safari (⬆️ box with an arrow).', 'Scroll down and tap “Add to Home Screen”.', 'Tap “Add” (top right) — the icon appears on your screen.'],
+    and: ['Tap the menu button (⋮) at the top right of Chrome.', 'Tap “Install app” or “Add to Home screen”.', 'Confirm — the icon appears on your screen.'],
+    app: ['You are inside another app’s browser. Tap its menu (⋮ or ⋯).', 'Choose “Open in browser” (Safari or Chrome).', 'Then tap “Get the app” again in the real browser.']
+  },
+  ja: {
+    title: 'ソウル一日旅行をインストール',
+    lead: 'ホーム画面に追加すると全画面で開き、インターネットなしでも遊べます。',
+    ios: ['Safari下の共有ボタン（⬆️の四角）をタップ。', '下にスクロールして「ホーム画面に追加」をタップ。', '右上の「追加」をタップするとアイコンができます。'],
+    and: ['Chrome右上のメニュー（⋮）をタップ。', '「アプリをインストール」または「ホーム画面に追加」をタップ。', '「インストール」を押すとアイコンができます。'],
+    app: ['いまは他のアプリ内ブラウザです。右上のメニュー（⋮または⋯）をタップ。', '「ブラウザで開く」（Safari・Chrome）を選びます。', '本物のブラウザで「アプリを入れる」をもう一度押してください。']
+  },
+  es: {
+    title: 'Instalar Un día en Seúl',
+    lead: 'Añádela a tu pantalla de inicio: se abre a pantalla completa y funciona sin internet.',
+    ios: ['Toca el botón Compartir abajo en Safari (⬆️ el cuadro con flecha).', 'Baja y toca “Añadir a pantalla de inicio”.', 'Toca “Añadir” arriba a la derecha: el icono aparece en tu pantalla.'],
+    and: ['Toca el menú (⋮) arriba a la derecha en Chrome.', 'Toca “Instalar app” o “Añadir a pantalla de inicio”.', 'Confirma: el icono aparece en tu pantalla.'],
+    app: ['Estás en el navegador de otra app. Toca su menú (⋮ o ⋯).', 'Elige “Abrir en el navegador” (Safari o Chrome).', 'Luego toca “Descargar la app” otra vez en el navegador real.']
+  }
+};
+
+
+/* ==== core.js ==== */
+/* =========================================================
+   서울 하루 여행 — core
+   storage · sound · voice · engine · AI
+   ========================================================= */
+
+var SEOUL = { version: '1.0.0' };
+
+var Store = {
+  get: function (k, def) {
+    try { var v = localStorage.getItem(k); return v === null ? def : JSON.parse(v); }
+    catch (e) { return def; }
+  },
+  set: function (k, v) {
+    try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+  }
+};
+
+/* ---------------- sound (Web Audio, no files) ---------------- */
+var Sfx = {
+  ac: null,
+  on: true,
+  ctx: function () {
+    if (!this.on) return null;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!this.ac) { try { this.ac = new AC(); } catch (e) { return null; } }
+    if (this.ac.state === 'suspended') { try { this.ac.resume(); } catch (e) {} }
+    return this.ac;
+  },
+  tone: function (o) {
+    var ac = this.ctx(); if (!ac) return;
+    o = o || {};
+    var t0 = ac.currentTime + (o.at || 0);
+    var osc = ac.createOscillator(), g = ac.createGain();
+    osc.type = o.type || 'sine';
+    osc.frequency.setValueAtTime(o.f || 880, t0);
+    if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t0 + (o.d || 0.1));
+    var v = (o.v == null ? 0.06 : o.v);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(v, t0 + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + (o.d || 0.1));
+    osc.connect(g); g.connect(ac.destination);
+    osc.start(t0); osc.stop(t0 + (o.d || 0.1) + 0.02);
+  },
+  noise: function (dur, v) {
+    var ac = this.ctx(); if (!ac) return;
+    var n = Math.floor(ac.sampleRate * (dur || 0.2));
+    var buf = ac.createBuffer(1, n, ac.sampleRate), d = buf.getChannelData(0);
+    for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    var src = ac.createBufferSource(); src.buffer = buf;
+    var g = ac.createGain(); g.gain.value = v == null ? 0.05 : v;
+    var f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 1600;
+    src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+  },
+  tap: function () { this.tone({ f: 1150, d: 0.03, v: 0.025 }); },
+  buy: function () { this.tone({ f: 660, to: 990, d: 0.09, type: 'triangle', v: 0.05 }); this.noise(0.05, 0.02); },
+  coin: function () { this.tone({ f: 1046, d: 0.07, type: 'square', v: 0.03 }); this.tone({ f: 1568, d: 0.14, type: 'square', v: 0.026, at: 0.06 }); },
+  ride: function () { this.tone({ f: 300, to: 180, d: 0.18, type: 'sawtooth', v: 0.03 }); },
+  stamp: function () { this.tone({ f: 150, to: 55, d: 0.24, type: 'sine', v: 0.16 }); this.noise(0.12, 0.05); },
+  print: function () { this.noise(0.16, 0.03); },
+  win: function () { var s = [523, 659, 784, 1046], t = this; s.forEach(function (f, i) { t.tone({ f: f, d: 0.22, type: 'triangle', v: 0.06, at: i * 0.09 }); }); },
+  lose: function () { var s = [392, 330, 262], t = this; s.forEach(function (f, i) { t.tone({ f: f, d: 0.26, v: 0.055, at: i * 0.12 }); }); },
+  event: function () { this.tone({ f: 880, d: 0.12, type: 'triangle', v: 0.05 }); this.tone({ f: 1174, d: 0.18, type: 'triangle', v: 0.05, at: 0.11 }); }
+};
+
+/* ---------------- voice (TTS) ---------------- */
+var Voice = {
+  supported: (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined'),
+  on: true,
+  voices: [],
+  load: function () {
+    if (!this.supported) return;
+    var self = this;
+    var grab = function () { self.voices = window.speechSynthesis.getVoices() || []; };
+    grab();
+    try { window.speechSynthesis.addEventListener('voiceschanged', grab); } catch (e) {}
+  },
+  pick: function (lang) {
+    var pre = (lang || 'ko').slice(0, 2).toLowerCase(), best = null;
+    for (var i = 0; i < this.voices.length; i++) {
+      var v = this.voices[i], l = (v.lang || '').replace('_', '-').toLowerCase();
+      if (l.indexOf(pre) === 0) { if (!best || /female|sora|yuna|google|natural/i.test(v.name)) best = v; }
+    }
+    return best;
+  },
+  say: function (text, lang, rate) {
+    if (!this.on || !this.supported || !text) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang || 'ko-KR';
+      var v = this.pick(lang || 'ko');
+      if (v) u.voice = v;
+      u.rate = rate || 0.94; u.pitch = 1.02;
+      window.speechSynthesis.speak(u);
+      return true;
+    } catch (e) { return false; }
+  },
+  stop: function () { if (this.supported) { try { window.speechSynthesis.cancel(); } catch (e) {} } }
+};
+
+/* ---------------- engine helpers ---------------- */
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = (Math.random() * (i + 1)) | 0;
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function spotById(id) {
+  for (var i = 0; i < SPOTS.length; i++) if (SPOTS[i].id === id) return SPOTS[i];
+  return null;
+}
+function rideById(id) {
+  for (var i = 0; i < RIDES.length; i++) if (RIDES[i].id === id) return RIDES[i];
+  return null;
+}
+function findItem(id) {
+  for (var i = 0; i < SPOTS.length; i++) {
+    for (var j = 0; j < SPOTS[i].items.length; j++) {
+      if (SPOTS[i].items[j].id === id) return { spot: SPOTS[i], item: SPOTS[i].items[j] };
+    }
+  }
+  return null;
+}
+function countCat(g, cat) {
+  var n = 0;
+  g.entries.forEach(function (e) { if (e.cat === cat && e.price >= 0) n++; });
+  return n;
+}
+function spotsVisited(g) {
+  var n = 0;
+  Object.keys(g.spots).forEach(function (k) { if (g.spots[k] > 0) n++; });
+  return n;
+}
+function missionMet(g, key) {
+  var d = MISSION_DEFS[key];
+  return d ? !!d.test(g) : false;
+}
+
+var BUDGET_STEP = 500, BUDGET_MIN = 50000, BUDGET_MAX = 130000;
+
+function randomBudget() {
+  var units = (BUDGET_MAX - BUDGET_MIN) / BUDGET_STEP; /* 160 */
+  return BUDGET_MIN + BUDGET_STEP * ((Math.random() * (units + 1)) | 0);
+}
+
+function pickHidden() {
+  var h = {};
+  SPOTS.forEach(function (s) {
+    var ids = s.items.map(function (i) { return i.id; });
+    shuffle(ids);
+    var n = Math.ceil(s.items.length * 0.4);
+    for (var i = 0; i < n; i++) h[ids[i]] = 1;
+  });
+  h.taxi = 1;
+  return h;
+}
+
+function rollMissions() {
+  var ms = ['meal1', 'snack1', 'spot1'];
+  if (Math.random() < 0.6) {
+    var extra = ['souvenir1', 'ride1', 'spots3', 'meal2'];
+    ms.push(extra[(Math.random() * extra.length) | 0]);
+  }
+  return ms;
+}
+
+function newGame() {
+  var b = randomBudget();
+  return {
+    budget: b,
+    remaining: b,
+    entries: [],
+    hidden: pickHidden(),
+    revealed: {},
+    hint: 1,
+    missionKeys: rollMissions(),
+    spots: {},
+    purchases: 0,
+    evCount: 0,
+    eventsDone: [],
+    createdAt: Date.now()
+  };
+}
+
+function itemPrice(it) { return it.price; }
+
+function buyItem(g, itemId) {
+  var f = findItem(itemId);
+  if (!f) return { ok: false, reason: 'missing' };
+  var it = f.item, sp = f.spot;
+  var hidden = !!g.hidden[it.id] && !g.revealed[it.id];
+  var price = it.price;
+  if (price > g.remaining) return { ok: false, reason: 'budget', hidden: hidden };
+  g.revealed[it.id] = 1;
+  g.remaining -= price;
+  g.entries.push({ kind: 'item', itemId: it.id, spotId: sp.id, cat: it.cat, price: price });
+  g.spots[sp.id] = (g.spots[sp.id] || 0) + 1;
+  g.purchases++;
+  return { ok: true, hidden: hidden, price: price, item: it, spot: sp };
+}
+
+function ridePrice(rideId) {
+  if (rideId === 'taxi') return 4000 + 500 * ((Math.random() * 17) | 0); /* 4,000 ~ 12,000 */
+  var r = rideById(rideId);
+  return r ? r.price : 0;
+}
+
+function takeRide(g, rideId) {
+  var r = rideById(rideId);
+  if (!r) return { ok: false };
+  if (rideId === 'walk') return { ok: true, price: 0, ride: r, walk: true };
+  var price = ridePrice(rideId);
+  if (price > g.remaining) return { ok: false, reason: 'budget', price: price };
+  g.remaining -= price;
+  g.entries.push({ kind: 'ride', rideId: rideId, cat: 'ride', price: price });
+  g.purchases++;
+  return { ok: true, price: price, ride: r };
+}
+
+/* ---------------- events ---------------- */
+function nextEvent(g) {
+  if (g.evCount >= 2) return null;
+  if (g.purchases !== 2 && g.purchases !== 4) return null;
+  if (Math.random() < 0.15) return null;
+  var pool = EVENTS.filter(function (e) { return g.eventsDone.indexOf(e.id) < 0; });
+  if (!pool.length) return null;
+  var ev = pool[(Math.random() * pool.length) | 0];
+  var inst = { id: ev.id, def: ev, cashback: 0 };
+  if (ev.id === 'cashback') {
+    var spent = g.budget - g.remaining;
+    inst.cashback = Math.max(500, Math.floor((spent * 0.05) / 500) * 500);
+  }
+  return inst;
+}
+
+function applyEvent(g, inst, optIndex) {
+  var ev = inst.def, opt = ev.opts[optIndex];
+  if (!opt) return { ok: false };
+  var cost = opt.cost || 0;
+  var refund = opt.refund || 0;
+  if (inst.cashback) refund = inst.cashback;
+  if (cost > g.remaining) return { ok: false, reason: 'budget' };
+  if (cost > 0) {
+    g.remaining -= cost;
+    g.entries.push({
+      kind: 'event', emoji: ev.emoji, name: opt.name || ev.title, cat: opt.cat, itemId: opt.freeItem, price: cost
+    });
+  } else if (opt.cat) {
+    g.entries.push({
+      kind: 'event', emoji: ev.emoji, name: ev.title, cat: opt.cat, itemId: opt.freeItem, price: 0
+    });
+  }
+  if (refund > 0) {
+    g.remaining += refund;
+    g.entries.push({ kind: 'refund', emoji: '💸', name: ev.title, price: -refund });
+  }
+  g.evCount++;
+  g.eventsDone.push(ev.id);
+  return { ok: true, cost: cost, refund: refund };
+}
+
+/* ---------------- scoring ---------------- */
+function evaluate(g) {
+  var rem = g.remaining;
+  var met = 0;
+  g.missionKeys.forEach(function (k) { if (missionMet(g, k)) met++; });
+  var missed = g.missionKeys.length - met;
+  var spots = spotsVisited(g);
+  var acc = rem === 0 ? 4500 : rem <= 1000 ? 3800 : rem <= 3000 ? 3000 : rem <= 6000 ? 2000 : rem <= 10000 ? 1000 : 0;
+  var mscore = met * 1200;
+  var sscore = spots >= 5 ? 1500 : spots >= 3 ? 800 : 0;
+  var score = acc + mscore + sscore;
+  var grade = score >= 9000 ? 'S+' : score >= 7500 ? 'S' : score >= 5500 ? 'A' : score >= 3500 ? 'B' : 'C';
+  var ctx = { remaining: rem, met: met, missed: missed, spots: spots };
+  var titleKey = 'tWalker';
+  for (var i = 0; i < TITLES.length; i++) {
+    if (TITLES[i].test(ctx)) { titleKey = TITLES[i].key; break; }
+  }
+  return {
+    budget: g.budget, remaining: rem, spent: g.budget - rem,
+    met: met, missed: missed, missions: g.missionKeys.slice(), spots: spots,
+    score: score, grade: grade, titleKey: titleKey,
+    entries: g.entries.slice(), zero: rem === 0
+  };
+}
+
+/* ---------------- AI traveler ---------------- */
+function buildAIBasket(g, goalLeft) {
+  var budget = g.budget, left = budget, entries = [], spots = {};
+  var need = g.missionKeys.slice();
+
+  function add(it, sp) {
+    if (it.price > left) return false;
+    left -= it.price;
+    entries.push({ kind: 'item', itemId: it.id, spotId: sp.id, cat: it.cat, price: it.price });
+    spots[sp.id] = (spots[sp.id] || 0) + 1;
+    return true;
+  }
+  function poolOf(cat) {
+    var out = [];
+    SPOTS.forEach(function (s) {
+      s.items.forEach(function (it) { if (it.cat === cat) out.push({ it: it, sp: s }); });
+    });
+    return out;
+  }
+  function satisfied(key) {
+    var fake = { entries: entries, spots: spots };
+    return missionMet(fake, key);
+  }
+
+  /* satisfy each mission, cheapest-first with a little randomness */
+  function satisfy(key) {
+    if (satisfied(key)) return;
+    var cands = [];
+    if (key === 'meal1' || key === 'meal2') cands = poolOf('meal');
+    else if (key === 'snack1') cands = poolOf('snack');
+    else if (key === 'spot1') cands = poolOf('exp');
+    else if (key === 'souvenir1') cands = poolOf('souvenir');
+    else if (key === 'ride1') {
+      cands = RIDES.filter(function (r) { return r.id !== 'walk'; }).map(function (r) {
+        return { it: { id: r.id, price: r.price || 4500, cat: 'ride', ride: r }, sp: null };
+      });
+    } else if (key === 'spots3') {
+      var order = shuffle(SPOTS.slice());
+      for (var i = 0; i < order.length && spotsVisited({ spots: spots }) < 3; i++) {
+        var s = order[i];
+        if (spots[s.id]) continue;
+        var cheapest = s.items.slice().sort(function (a, b) { return a.price - b.price; })[0];
+        if (cheapest && cheapest.price <= left) add(cheapest, s);
+      }
+      return;
+    }
+    if (!cands.length) return;
+    cands.sort(function (a, b) { return a.it.price - b.it.price; });
+    cands = cands.slice(0, Math.max(1, Math.min(4, cands.length)));
+    var pick = cands[(Math.random() * cands.length) | 0];
+    if (pick.sp) add(pick.it, pick.sp);
+    else if (pick.it.price <= left) {
+      left -= pick.it.price;
+      entries.push({ kind: 'ride', rideId: pick.it.ride.id, cat: 'ride', price: pick.it.price });
+    }
+  }
+
+  need.forEach(satisfy);
+  if (need.indexOf('meal2') >= 0) satisfy('meal2');
+
+  /* fill with random picks, spreading across spots */
+  var guard = 0;
+  while (left - goalLeft > 2000 && guard++ < 30) {
+    var s = SPOTS[(Math.random() * SPOTS.length) | 0];
+    var it = s.items[(Math.random() * s.items.length) | 0];
+    if (it.price > left - goalLeft) {
+      var fit = s.items.filter(function (x) { return x.price <= left - goalLeft; });
+      if (!fit.length) { if (left - goalLeft < 3000) break; continue; }
+      it = fit[(Math.random() * fit.length) | 0];
+    }
+    add(it, s);
+  }
+
+  var g2 = { entries: entries, spots: spots, budget: budget, remaining: left, missionKeys: g.missionKeys };
+  var met = 0;
+  g.missionKeys.forEach(function (k) { if (missionMet(g2, k)) met++; });
+  return { entries: entries, spots: spots, remaining: left, spent: budget - left, met: met };
+}
+
+function aiPlay(skill) {
+  var g = newGame();
+  var goal = skill >= 0.85 ? (Math.random() < 0.5 ? 0 : 500)
+    : skill >= 0.7 ? [0, 500, 1000, 1500][(Math.random() * 4) | 0]
+    : [1000, 2000, 3000, 4000, 6000][(Math.random() * 5) | 0];
+  var best = null, bestScore = -1e9;
+  for (var t = 0; t < 140; t++) {
+    var b = buildAIBasket(g, goal);
+    var s = b.met * 5000 - Math.abs(b.remaining - goal) * 0.8 + spotsVisited({ spots: b.spots }) * 120;
+    if (b.remaining < 0) s -= 1e6;
+    if (s > bestScore) { bestScore = s; best = b; }
+  }
+  /* lower skill = a real chance of forgetting one purchase */
+  if (best && best.entries.length && Math.random() < (1 - skill) * 0.75) {
+    var drop = (Math.random() * best.entries.length) | 0;
+    var gone = best.entries.splice(drop, 1)[0];
+    best.remaining += gone.price;
+    best.spent -= gone.price;
+    var sp2 = {};
+    best.entries.forEach(function (en) { if (en.spotId) sp2[en.spotId] = (sp2[en.spotId] || 0) + 1; });
+    best.spots = sp2;
+  }
+  g.entries = best.entries; g.spots = best.spots; g.remaining = best.remaining;
+  var res = evaluate(g);
+  var tr = TRAVELERS[(Math.random() * TRAVELERS.length) | 0];
+  res.name = tr.name; res.avatar = tr.avatar;
+  return res;
+}
+
+/* ---------------- local records ---------------- */
+function getStats() {
+  var s = Store.get('st.stats', { plays: 0, best: 0, zeros: 0, runs: [] });
+  if (!s.runs) s.runs = [];
+  return s;
+}
+function recordRun(res, mode) {
+  var s = getStats();
+  s.plays = (s.plays || 0) + 1;
+  var isBest = !s.best || res.score > s.best;
+  if (isBest) s.best = res.score;
+  if (res.zero) s.zeros = (s.zeros || 0) + 1;
+  s.runs.unshift({ name: 'me', score: res.score, budget: res.budget, left: res.remaining, at: Date.now(), mode: mode });
+  s.runs = s.runs.slice(0, 40);
+  Store.set('st.stats', s);
+  return { stats: s, isBest: isBest };
+}
+function rankingRows() {
+  var s = getStats();
+  var today = new Date().toDateString();
+  var mine = (s.runs || []).filter(function (r) { return new Date(r.at).toDateString() === today; })
+    .sort(function (a, b) { return b.score - a.score; }).slice(0, 2)
+    .map(function (r, i) { return { name: 'Me', avatar: '🙋', score: r.score, budget: r.budget, left: r.left, me: true, idx: i }; });
+  var all = RANK_SEED.map(function (r) {
+    return { name: r.name, avatar: r.avatar, score: r.score, budget: r.budget, left: r.left, me: false };
+  }).concat(mine);
+  all.sort(function (a, b) { return b.score - a.score; });
+  return all.slice(0, 6);
+}
+
+
+/* ==== app.js ==== */
+/* =========================================================
+   서울 하루 여행 — app (screen, render, actions)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+
+  /* ---------------- i18n / format ---------------- */
+  function T(k, vars) {
+    var s = STR[state.lang] || STR.ko;
+    var v = (s && s[k] != null) ? s[k] : (STR.ko[k] != null ? STR.ko[k] : k);
+    if (vars && typeof v === 'string') {
+      Object.keys(vars).forEach(function (key) { v = v.replace('{' + key + '}', vars[key]); });
+    }
+    return v;
+  }
+  function L(o) { return (o && (o[state.lang] || o.ko || o.en)) || ''; }
+  function fmt(n) { return Number(n).toLocaleString('en-US'); }
+  function unit() { return state.lang === 'ko' ? '원' : state.lang === 'ja' ? 'ウォン' : state.lang === 'es' ? ' wones' : ' won'; }
+  function money(n) { return fmt(n) + unit(); }
+  function pts(n) {
+    return fmt(n) + (state.lang === 'ko' ? '점' : state.lang === 'ja' ? '点' : ' pts');
+  }
+  function moneyShort(n) { return fmt(n) + (state.lang === 'ko' ? '원' : ''); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function buzz(ms) { try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) {} }
+
+  /* ---------------- ticket art ---------------- */
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h;
+  }
+  function barcodeSVG(seed) {
+    var h = hashStr(String(seed));
+    var bars = '', x = 2;
+    for (var i = 0; i < 42 && x < 97; i++) {
+      h = (h * 1664525 + 1013904223) >>> 0;
+      var w = 0.7 + ((h >>> 8) % 3) * 0.75;
+      if (i % 2 === 0) bars += '<rect x="' + x.toFixed(2) + '" y="0" width="' + w.toFixed(2) + '" height="26" fill="#241f18"/>';
+      x += w + 0.85;
+    }
+    return '<svg class="barcode" viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">' + bars + '</svg>';
+  }
+  function tearSVG(cls) {
+    var d = 'M0 0', x = 0;
+    while (x < 100) { x += 4; d += ' L' + x + (x % 8 === 0 ? ' 7' : ' 0'); }
+    d += ' L100 0 Z';
+    return '<svg class="rtear ' + cls + '" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '" fill="#fffdf6"/></svg>';
+  }
+  function ticketNo(seed) { return String(100000 + (hashStr(String(seed)) % 899999)); }
+
+  /* ---------------- state ---------------- */
+  var state = {
+    lang: 'ko', sfx: true, tts: true,
+    screen: 'home',
+    mode: 'solo',
+    roll: null,
+    game: null,
+    duo: null,
+    rival: null,
+    event: null,
+    ask: null,
+    sheet: null,
+    sheetSpot: null,
+    sheetScroll: 0,
+    hintMsg: '',
+    result: null,
+    rating: 0,
+    reviewText: '',
+    showRevs: false,
+    shareText: '',
+    printed: false
+  };
+
+  function langFromDevice() {
+    var l = (navigator.language || 'en').toLowerCase();
+    if (l.indexOf('ko') === 0) return 'ko';
+    if (l.indexOf('ja') === 0) return 'ja';
+    if (l.indexOf('es') === 0) return 'es';
+    return 'en';
+  }
+  function loadPrefs() {
+    var l = localStorage.getItem('st.lang');
+    state.lang = LANGS.indexOf(l) >= 0 ? l : langFromDevice();
+    state.sfx = localStorage.getItem('st.sfx') !== '0';
+    state.tts = localStorage.getItem('st.tts') !== '0';
+    Sfx.on = state.sfx;
+    Voice.on = state.tts;
+  }
+  function setLang(l) {
+    if (LANGS.indexOf(l) < 0) return;
+    state.lang = l;
+    try { localStorage.setItem('st.lang', l); } catch (e) {}
+    state.sheet = null;
+    render();
+  }
+
+  /* ---------------- sound / voice helpers ---------------- */
+  function say(text, rate) {
+    if (!state.tts) return;
+    Voice.say(text, LOCALE[state.lang], rate || 0.95);
+  }
+  function sayStart() {
+    var g = state.game;
+    if (!g) return;
+    var ms = g.missionKeys.map(function (k) { return T(MISSION_DEFS[k].label); }).join(', ');
+    say(T('budget') + ' ' + money(g.budget) + '. ' + T('missions') + ' ' + g.missionKeys.length + '. ' + ms, 0.98);
+  }
+
+  /* ---------------- navigation ---------------- */
+  function go(screen) {
+    state.screen = screen;
+    state.sheet = null;
+    state.ask = null;
+    window.scrollTo(0, 0);
+    render();
+  }
+  function freshRoll() {
+    state.roll = newGame();
+    return state.roll;
+  }
+  function startGame(mode, reuse) {
+    state.mode = mode;
+    state.duo = mode === 'duo' ? { p1: null, p2: null } : null;
+    state.rival = null;
+    state.result = null;
+    state.printed = false;
+    state.rating = 0;
+    state.reviewText = '';
+    state.hintMsg = '';
+    state.event = null;
+    state.ask = null;
+    state.sheet = null;
+    var g = reuse ? state.roll : freshRoll();
+    state.game = g;
+    state.roll = null;
+    state.screen = 'trip';
+    Sfx.stamp(); buzz(12);
+    window.scrollTo(0, 0);
+    render();
+    setTimeout(sayStart, 350);
+  }
+  function backHome() {
+    state.game = null;
+    state.duo = null;
+    state.result = null;
+    state.event = null;
+    state.sheet = null;
+    state.ask = null;
+    state.hintMsg = '';
+    freshRoll();
+    state.screen = 'home';
+    window.scrollTo(0, 0);
+    render();
+  }
+
+  /* ---------------- actions ---------------- */
+  function openSpot(id) {
+    state.sheet = 'spot';
+    state.sheetSpot = id;
+    state.sheetScroll = 0;
+    state.ask = null;
+    Sfx.tap();
+    render();
+    var sp = spotById(id);
+    if (sp) say(L(sp.name) + '. ' + L(sp.sub), 1);
+  }
+  function openRides() {
+    state.sheet = 'ride';
+    state.sheetScroll = 0;
+    state.ask = null;
+    Sfx.tap();
+    render();
+  }
+  function closeSheet() {
+    state.sheet = null;
+    state.ask = null;
+    render();
+  }
+
+  function doBuy(itemId) {
+    var g = state.game;
+    if (!g) return;
+    var r = buyItem(g, itemId);
+    if (!r.ok) {
+      if (r.reason === 'budget') { toast(T('blocked')); Sfx.tone({ f: 220, d: 0.14, type: 'square', v: 0.05 }); }
+      return;
+    }
+    state.ask = null;
+    Sfx.buy(); buzz(8);
+    if (r.hidden) {
+      toast('💸 ' + L(r.item.n) + ' ' + money(r.price));
+      say(L(r.item.n) + ' ' + money(r.price));
+    } else {
+      toast('−' + moneyShort(r.price));
+    }
+    maybeEvent();
+    render();
+  }
+  function askBuy(itemId) {
+    var f = findItem(itemId);
+    if (!f) return;
+    var g = state.game;
+    var hidden = g.hidden[itemId] && !g.revealed[itemId];
+    if (!hidden) { doBuy(itemId); return; }
+    state.ask = itemId;
+    Sfx.tap();
+    render();
+    say(T('hiddenAsk'), 1);
+  }
+  function doRide(rideId) {
+    var g = state.game;
+    var r = takeRide(g, rideId);
+    if (!r.ok) {
+      if (r.reason === 'budget') { toast(T('blocked') + (r.price ? ' ' + money(r.price) : '')); Sfx.tone({ f: 220, d: 0.14, type: 'square', v: 0.05 }); }
+      return;
+    }
+    state.ask = null;
+    if (r.walk) {
+      Sfx.tap();
+      toast('🚶 ' + L(r.ride.n) + ' · ' + T('free'));
+      state.sheet = null;
+      render();
+      return;
+    }
+    Sfx.ride(); buzz(8);
+    toast((rideId === 'taxi' ? '🚕 ' : '') + L(r.ride.n) + ' ' + (r.price ? '−' + moneyShort(r.price) : T('free')));
+    maybeEvent();
+    render();
+  }
+  function askRide(rideId) {
+    if (rideId !== 'walk') {
+      var prob = ridePrice(rideId);
+      if (prob > state.game.remaining) { toast(T('blocked')); return; }
+    }
+    if (rideId === 'taxi') {
+      state.ask = 'ride:taxi';
+      Sfx.tap();
+      render();
+      say(T('hiddenAsk'), 1);
+      return;
+    }
+    doRide(rideId);
+  }
+
+  function maybeEvent() {
+    var g = state.game;
+    if (!g) return;
+    var inst = nextEvent(g);
+    if (inst) {
+      state.event = inst;
+      Sfx.event();
+      say(L(inst.def.title) + '. ' + L(inst.def.desc), 0.98);
+    }
+  }
+  function pickEvent(i) {
+    var inst = state.event;
+    if (!inst) return;
+    var r = applyEvent(state.game, inst, i);
+    if (!r.ok) { toast(T('blocked')); return; }
+    state.event = null;
+    Sfx.coin(); buzz(10);
+    if (r.refund) toast('+' + moneyShort(r.refund));
+    else if (r.cost) toast('−' + moneyShort(r.cost));
+    render();
+  }
+
+  function useHint(targetId) {
+    var g = state.game;
+    if (!g) return;
+    if (g.hint <= 0) { toast(T('hintUsed')); return; }
+    var cand = null;
+    if (targetId) {
+      var f = findItem(targetId);
+      if (f && g.hidden[targetId] && !g.revealed[targetId]) cand = f.item;
+    }
+    if (!cand) {
+      var pool = [];
+      SPOTS.forEach(function (s) {
+        s.items.forEach(function (it) { if (g.hidden[it.id] && !g.revealed[it.id]) pool.push(it); });
+      });
+      if (!pool.length) { toast(T('hintNone')); return; }
+      cand = pool[(Math.random() * pool.length) | 0];
+    }
+    g.hint = 0;
+    g.revealed[cand.id] = 1;
+    state.ask = null;
+    state.hintMsg = T('hintReveal', { name: L(cand.n), price: money(cand.price) });
+    toast('💡 ' + state.hintMsg);
+    Sfx.coin(); say(L(cand.n) + ' ' + money(cand.price), 1);
+    render();
+  }
+
+  function endGame() {
+    var g = state.game;
+    if (!g) return;
+    var res = evaluate(g);
+    state.sheet = null;
+    if (state.mode === 'duo' && state.duo && !state.duo.p1) {
+      state.duo.p1 = res;
+      state.screen = 'handover';
+      Sfx.stamp(); buzz(20);
+      window.scrollTo(0, 0);
+      render();
+      return;
+    }
+    if (state.mode === 'duo') {
+      state.duo.p2 = res;
+      recordRun(state.duo.p1, 'duo');
+      var rec = recordRun(res, 'duo');
+      state.isBest = rec.isBest;
+    } else if (state.mode === 'ai') {
+      var ai = aiPlay(TRAVELERS[(Math.random() * TRAVELERS.length) | 0].skill);
+      state.rival = ai;
+      var rec2 = recordRun(res, 'ai');
+      state.isBest = rec2.isBest;
+    } else {
+      var rec3 = recordRun(res, 'solo');
+      state.isBest = rec3.isBest;
+    }
+    state.result = res;
+    state.screen = 'result';
+    state.printed = false;
+    window.scrollTo(0, 0);
+    render();
+    Sfx.stamp();
+    if (res.score >= 7500) Sfx.win();
+    var rate = state.lang === 'ko' ? 0.95 : 0.98;
+    say(T('tripDone') + ' ' + T('score') + ' ' + fmt(res.score) + '. ' + T(res.titleKey) + '. ' + T('gapZero') + ' ' + money(res.remaining), rate);
+  }
+
+  function startP2() {
+    var g = newGame();
+    state.game = g;
+    state.hintMsg = '';
+    state.event = null;
+    state.screen = 'trip';
+    Sfx.stamp();
+    window.scrollTo(0, 0);
+    render();
+    setTimeout(sayStart, 300);
+  }
+
+  /* ---------------- toast ---------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var old = document.querySelector('.toast');
+    if (old) old.remove();
+    var el = document.createElement('div');
+    el.className = 'toast';
+    el.textContent = msg;
+    document.body.appendChild(el);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { if (el.parentNode) el.remove(); }, 1800);
+  }
+
+  /* ---------------- install ---------------- */
+  var deferredPrompt = null;
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+      if (navigator.standalone === true) return true;
+    } catch (e) {}
+    return false;
+  }
+  function platformKey() {
+    var ua = navigator.userAgent || '';
+    if (/KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|Twitter|Snapchat/i.test(ua)) return 'app';
+    if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) return 'ios';
+    return 'and';
+  }
+  function installPack() { return INSTALL_GUIDE[state.lang] || INSTALL_GUIDE.ko; }
+  function openInstall() {
+    if (isStandalone()) { toast(T('installAlready')); return; }
+    if (deferredPrompt) {
+      var dp = deferredPrompt;
+      deferredPrompt = null;
+      try {
+        dp.prompt();
+        if (dp.userChoice && dp.userChoice.then) {
+          dp.userChoice.then(function (r) {
+            if (r && r.outcome === 'dismissed') toast(T('installFail'));
+          }).catch(function () {});
+        }
+        return;
+      } catch (e) {}
+    }
+    state.sheet = 'install';
+    Sfx.tap();
+    render();
+  }
+
+  /* ---------------- share ---------------- */
+  function shareText() {
+    var res = state.result || (state.duo && state.duo.p2) || null;
+    if (!res) return '';
+    var url = 'https://henry88587113-tech.github.io/seoul-trip-world/';
+    var head = '🗺️ ' + T('appName') + ' — ' + T('tagline');
+    var line = T('budget') + ' ' + money(res.budget) + ' · ' + T('gapZero') + ' ' + money(res.remaining);
+    var sc = T('score') + ' ' + fmt(res.score) + ' · ' + T(res.titleKey);
+    var extra = '';
+    if (state.mode === 'ai' && state.rival) {
+      extra = '\n' + T('rivalTrip') + ': ' + fmt(state.rival.score) + ' · ' + (res.score > state.rival.score ? T('win') : res.score < state.rival.score ? T('lose') : T('draw'));
+    }
+    if (state.mode === 'duo' && state.duo && state.duo.p1 && state.duo.p2) {
+      extra = '\nP1 ' + fmt(state.duo.p1.score) + ' : P2 ' + fmt(state.duo.p2.score);
+    }
+    return head + '\n' + line + '\n' + sc + extra + '\n' + url;
+  }
+  function doShare() {
+    var txt = shareText();
+    if (navigator.share) {
+      navigator.share({ title: T('appName'), text: txt }).catch(function () {});
+      return;
+    }
+    state.shareText = txt;
+    state.sheet = 'share';
+    render();
+  }
+  function copyShare() {
+    var txt = state.shareText || shareText();
+    var box = document.getElementById('shareBox');
+    if (box) { try { box.focus(); box.select(); } catch (e) {} }
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) toast(T('copied'));
+    else toast(T('shareHint'));
+  }
+
+  /* ---------------- reviews ---------------- */
+  function myReviews() { return Store.get('st.reviews', []); }
+  function addReview() {
+    if (!state.rating) { toast(T('ratingSub')); return; }
+    var list = myReviews();
+    list.unshift({ name: '나', flag: '🙂', stars: state.rating, text: state.reviewText.trim(), at: Date.now() });
+    Store.set('st.reviews', list.slice(0, 40));
+    state.rating = 0; state.reviewText = '';
+    Sfx.coin();
+    toast(T('thanks'));
+    render();
+  }
+
+  /* ---------------- small HTML pieces ---------------- */
+  function fascia() {
+    return '<header class="fascia">' +
+      '<div class="brand"><b>' + esc(T('appName')) + '</b><i>' + esc(T('tagline')) + '</i></div>' +
+      '<button class="tool" data-act="lang" aria-label="' + esc(T('language')) + '">' + (FLAG[state.lang] || '🌐') + '</button>' +
+      '<button class="tool ' + (state.sfx ? 'on' : 'off') + '" data-act="sfx" aria-label="' + esc(T('sound')) + '">' + (state.sfx ? '🔊' : '🔇') + '</button>' +
+      '<button class="tool ' + (state.tts ? 'on' : 'off') + '" data-act="tts" aria-label="' + esc(T('voice')) + '">' + (state.tts ? '🗣️' : '🤐') + '</button>' +
+      '</header>';
+  }
+  function adHTML(which) {
+    var list = ADS[state.lang] || ADS.ko;
+    var a = list[which % list.length];
+    return '<a class="ad wide" href="' + a.url + '" target="_blank" rel="noopener">' +
+      '<span class="badge">AD</span><span class="ico">' + a.ico + '</span>' +
+      '<span class="t">' + esc(a.title) + '</span>' +
+      '<span class="d">' + esc(a.desc) + '</span>' +
+      '<span class="cta">' + esc(a.cta) + ' ↗</span></a>';
+  }
+  function missionChips(g, compact) {
+    return '<div class="missions">' + g.missionKeys.map(function (k) {
+      var d = MISSION_DEFS[k], on = missionMet(g, k);
+      return '<span class="mchip ' + (on ? 'on' : '') + '"><span>' + d.ico + '</span>' +
+        esc(T(d.label)) + (on ? ' <span class="tick">✓</span>' : '') + '</span>';
+    }).join('') + '</div>';
+  }
+  function priceRange(sp) {
+    var min = Math.min.apply(null, sp.items.map(function (i) { return i.price; }));
+    var max = Math.max.apply(null, sp.items.map(function (i) { return i.price; }));
+    return fmt(min) + '~' + fmt(max);
+  }
+  function itemName(e) {
+    if (e.itemId) {
+      var f = findItem(e.itemId);
+      if (f) return L(f.item.n);
+    }
+    if (e.rideId) {
+      var r = rideById(e.rideId);
+      if (r) return L(r.n);
+    }
+    if (e.name) return L(e.name);
+    return '';
+  }
+  function itemEmoji(e) {
+    if (e.emoji) return e.emoji;
+    if (e.itemId) { var f = findItem(e.itemId); if (f) return f.item.emoji; }
+    if (e.rideId) { var r = rideById(e.rideId); if (r) return r.emoji; }
+    return '🧾';
+  }
+  function resultMissionMet(res, key) {
+    var spots = {};
+    (res.entries || []).forEach(function (e) { if (e.spotId) spots[e.spotId] = 1; });
+    return missionMet({ entries: res.entries || [], spots: spots }, key);
+  }
+
+  /* ---------------- home ---------------- */
+  function renderHome() {
+    var g = state.roll;
+    var st = getStats();
+    var ms = g.missionKeys.map(function (k) { return T(MISSION_DEFS[k].label); });
+    var html = '<div class="screen">' + fascia() +
+      '<section class="home-hero">' +
+        '<div class="kicker">' + esc(T('heroKicker')) + '</div>' +
+        '<h1>' + esc(T('heroTitle')) + '</h1>' +
+        '<p>' + esc(T('heroSub')) + '</p>' +
+        '<div class="hero-stamp"><div><b>SEOUL</b>' + esc(T('day')) + '<br>0' + unit() + '</div></div>' +
+      '</section>' +
+
+      '<div class="ticket-wrap">' +
+        '<button class="ticket" data-act="reroll" aria-label="' + esc(T('reroll')) + '">' +
+          '<span class="stub"><b>' + esc(T('day')) + '</b><span>SEOUL</span><span>0' + unit() + '</span></span>' +
+          '<span class="body">' +
+            '<span class="label">' + esc(T('ticketLabel')) + '</span>' +
+            '<span class="budget">' + fmt(g.budget) + '<small>' + unit() + '</small></span>' +
+            '<span class="ms">' + ms.map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</span>' +
+          '</span>' +
+          '<span class="barcode-col">' + barcodeSVG('roll' + g.budget + g.missionKeys.join('')) +
+            '<span class="no">NO.' + ticketNo(g.budget + g.missionKeys.length) + '</span></span>' +
+        '</button>' +
+        '<div class="reroll-tip">🎲 ' + esc(T('rerollHint')) + '</div>' +
+      '</div>' +
+
+      (isStandalone() ? '' :
+        '<button class="install-cta" data-act="install">' +
+          '<span class="ic">📲</span>' +
+          '<span class="tx"><b>' + esc(T('install')) + '</b><i>' + esc(T('installSub')) + '</i></span>' +
+          '<span class="ar">›</span></button>') +
+
+      '<div class="guide big" style="margin-top:14px">' + esc(T('guideHome')) + '</div>' +
+
+      '<div class="modes">' +
+        '<button class="mode m-solo" data-act="start:solo">' +
+          '<span class="mode-ico">🎒</span><span class="mode-body"><span class="mode-t">' + esc(T('playSolo')) + '</span>' +
+          '<span class="mode-d">' + esc(T('playSoloDesc')) + '</span></span><span class="mode-go">›</span></button>' +
+        '<button class="mode m-ai" data-act="start:ai">' +
+          '<span class="mode-ico">🦊</span><span class="mode-body"><span class="mode-t">' + esc(T('playAI')) + '</span>' +
+          '<span class="mode-d">' + esc(T('playAIDesc')) + '</span></span><span class="mode-go">›</span></button>' +
+        '<button class="mode m-duo" data-act="start:duo">' +
+          '<span class="mode-ico">📱</span><span class="mode-body"><span class="mode-t">' + esc(T('playDuo')) + '</span>' +
+          '<span class="mode-d">' + esc(T('playDuoDesc')) + '</span></span><span class="mode-go">›</span></button>' +
+      '</div>' +
+
+      '<div class="stat-strip">' +
+        '<div class="stat"><div class="k">' + esc(T('bestRecord')) + '</div><div class="v">' + (st.best ? fmt(st.best) : '—') + '</div></div>' +
+        '<div class="stat"><div class="k">' + esc(T('plays')) + '</div><div class="v">' + (st.plays || 0) + '</div></div>' +
+        '<div class="stat"><div class="k">' + esc(T('zeroCount')) + '</div><div class="v">' + (st.zeros || 0) + '</div></div>' +
+      '</div>' +
+
+      '<div class="how"><h3>' + esc(T('howTo')) + '</h3>' +
+        '<div class="how-step"><span class="how-n">1</span><span>' + esc(T('how1')) + '</span></div>' +
+        '<div class="how-step"><span class="how-n">2</span><span>' + esc(T('how2')) + '</span></div>' +
+        '<div class="how-step"><span class="how-n">3</span><span>' + esc(T('how3')) + '</span></div>' +
+      '</div>' +
+      adHTML(0) +
+      '<div class="foot-note">SEOUL DAY TRIP · HOW MUCH KOREA? · v' + SEOUL.version + '</div>' +
+    '</div>';
+    app.innerHTML = html + overlays();
+    afterRender();
+  }
+
+  /* ---------------- trip ---------------- */
+  function renderTrip() {
+    var g = state.game;
+    var spent = g.budget - g.remaining;
+    var pct = Math.max(0, Math.min(100, (spent / g.budget) * 100));
+    var visited = spotsVisited(g);
+    var spotsHTML = SPOTS.map(function (sp) {
+      var n = g.spots[sp.id] || 0;
+      return '<button class="spot ' + (n ? 'visited' : '') + '" data-act="spot:' + sp.id + '">' +
+        '<span class="top"><span class="emoji">' + sp.emoji + '</span>' +
+        '<span class="range">' + priceRange(sp) + '</span></span>' +
+        '<h4>' + esc(L(sp.name)) + '</h4>' +
+        '<span class="sub">' + esc(L(sp.sub)) + '</span>' +
+        (n ? '<span class="stamp-mark">' + esc(T('visited')) + '<br>' + n + '</span>' : '<span class="go">›</span>') +
+        '</button>';
+    }).join('');
+
+    var html = '<div class="screen">' + fascia() +
+      '<div class="trip-top">' +
+        '<div class="wallet">' +
+          '<div><div class="lab">' + esc(T('remaining')) + '</div>' +
+          '<div class="num ' + (g.remaining === 0 ? 'zero' : '') + '">' + fmt(g.remaining) + '<small>' + unit() + '</small></div></div>' +
+          '<div class="side">' + esc(T('spent')) + ' <b>' + fmt(spent) + unit() + '</b><br>' +
+            esc(T('day')) + ' · ' + esc(T('visitCount', { n: visited })) + '</div>' +
+        '</div>' +
+        '<div class="bar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+        '<div class="trip-tools">' +
+          '<button class="hint-btn ' + (g.hint ? '' : 'used') + '" data-act="hint">💡 ' +
+            (g.hint ? esc(T('hintLeft', { n: g.hint })) : esc(T('hint')) + ' 0') + '</button>' +
+          '<span class="spacer"></span>' +
+          '<span class="mini-count">' + esc(T('itemsN', { n: g.entries.length })) + '</span>' +
+          '<button class="quit-link" data-act="quit" aria-label="' + esc(T('quit')) + '">✕</button>' +
+        '</div>' +
+      '</div>' +
+      missionChips(g) +
+      '<div class="map-wrap">' +
+        '<div class="map-head"><h2>🗺️ ' + esc(T('mapTitle')) + '</h2><span>' + esc(T('visitCount', { n: visited })) + '</span></div>' +
+        '<div class="guide" style="margin:0 0 9px">' + esc(T('guideMap')) + '</div>' +
+        '<div class="map-grid">' + spotsHTML +
+          '<button class="spot ride-card" data-act="ride">' +
+            '<span class="emoji">🚇</span>' +
+            '<span><h4>' + esc(T('ride')) + '</h4><span class="sub">' + esc(T('rideSub')) + '</span></span>' +
+            '<span class="range">' + fmt(1500) + unit() + '~</span>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      adHTML(1) +
+      '<div class="trip-bottom">' +
+        '<button class="btn receipt-btn" data-act="receipt">🧾 ' + esc(T('receipt')) + ' ' + g.entries.length + '</button>' +
+        '<button class="btn btn-primary finish-btn" data-act="finish">' + esc(T('finish')) + '</button>' +
+      '</div>' +
+    '</div>';
+    app.innerHTML = html + overlays();
+    afterRender();
+  }
+
+  /* ---------------- handover (2P) ---------------- */
+  function renderHandover() {
+    var html = '<div class="screen">' + fascia() +
+      '<div class="result-head" style="padding-top:34px">' +
+        '<div class="big-stamp" style="border-color:var(--seoul);color:var(--seoul);background:var(--seoul-soft);box-shadow:inset 0 0 0 4px var(--paper), inset 0 0 0 5.5px var(--seoul)">' +
+          '<div><b>1P</b><span>SEALED</span></div></div>' +
+        '<h1>' + esc(T('p1done')) + '</h1>' +
+        '<p>' + esc(T('p1sealed')) + '</p>' +
+        '<div class="guide" style="text-align:left;margin:12px 0 0">' + esc(T('guideHandover')) + '</div>' +
+        '<p style="margin-top:6px;font-size:10.5px;color:var(--stamp)">🔒 ' + esc(T('p2warn')) + '</p>' +
+      '</div>' +
+      '<div style="padding:22px 16px 8px">' +
+        '<div class="hint-card" style="text-align:left">' +
+          '<div style="font-size:11px;color:var(--muted);margin-bottom:4px">' + esc(T('p2ready')) + '</div>' +
+          '<div style="font-family:var(--display);font-size:20px">📱 ' + esc(T('playDuo')) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div style="padding:14px 16px">' +
+        '<button class="btn btn-primary wide" data-act="p2start">' + esc(T('p2go')) + ' ›</button>' +
+      '</div>' +
+      adHTML(0) +
+    '</div>';
+    app.innerHTML = html + overlays();
+    afterRender();
+  }
+
+  /* ---------------- result ---------------- */
+  function receiptHTML(res, short) {
+    var lines = res.entries.map(function (e, i) {
+      var price = e.price;
+      var sign = price < 0 ? '−' : '';
+      var label = (e.kind === 'refund' ? T('refund') + ' · ' : '') + itemName(e);
+      return '<div class="rline ' + (price < 0 ? 'refund' : '') + '" style="animation-delay:' + (0.05 + i * 0.055).toFixed(2) + 's">' +
+        '<span class="rn">' + itemEmoji(e) + ' ' + esc(label) + '</span>' +
+        '<span class="dots"></span>' +
+        '<span class="rp">' + (price === 0 ? T('free') : sign + fmt(Math.abs(price))) + '</span></div>';
+    }).join('');
+    if (!res.entries.length) {
+      lines = '<div class="rline"><span class="rn">— ' + esc(T('noBest')) + '</span></div>';
+    }
+    var zeroTxt = res.remaining === 0 ? T('spendAll') : money(res.remaining);
+    return '<div class="receipt-wrap"><div class="receipt">' +
+      tearSVG('top') + tearSVG('bot') +
+      '<div class="rh"><b>' + esc(T('receiptTitle')) + '</b><span>SEOUL · DAY TRIP</span></div>' +
+      '<div class="meta"><span>NO.' + ticketNo(res.budget + res.score + res.entries.length) + '</span>' +
+        '<span>' + new Date().getFullYear() + '-' + pad2(new Date().getMonth() + 1) + '-' + pad2(new Date().getDate()) + ' ' +
+        pad2(new Date().getHours()) + ':' + pad2(new Date().getMinutes()) + '</span></div>' +
+      (short ? '' : lines) +
+      '<div class="rtotal">' +
+        '<div class="rline"><span class="rn">' + esc(T('budget')) + '</span><span class="dots"></span><span class="rp">' + fmt(res.budget) + '</span></div>' +
+        '<div class="rline"><span class="rn">' + esc(T('totalSpent')) + '</span><span class="dots"></span><span class="rp">' + fmt(res.spent) + '</span></div>' +
+        '<div class="rline big"><span class="rn">' + esc(T('remaining')) + '</span><span class="dots"></span><span class="rp">' + esc(zeroTxt) + '</span></div>' +
+      '</div>' +
+      '<div class="rfoot">' + esc(T('score')) + ' ' + fmt(res.score) + ' · ' + esc(T(res.titleKey)) +
+        barcodeSVG('r' + res.budget + res.score) + '</div>' +
+    '</div></div>';
+  }
+
+  function compareHTML(res) {
+    if (state.mode === 'ai' && state.rival) {
+      var rv = state.rival;
+      var verdict = res.score > rv.score ? T('win') : res.score < rv.score ? T('lose') : T('draw');
+      return '<div class="vs-badge">' + esc(T('vs')) + '</div>' +
+        '<div class="duo-cards">' +
+          '<div class="duo-card me"><div class="who">🙋 ' + esc(T('yourTrip')) + '</div>' +
+            '<div class="sc">' + fmt(res.score) + '</div>' +
+            '<div class="rows">' + esc(T('remaining')) + ' <b>' + money(res.remaining) + '</b><br>' +
+            esc(T('missionsMet')) + ' <b>' + res.met + '/' + res.missions.length + '</b></div></div>' +
+          '<div class="duo-card"><div class="who">' + rv.avatar + ' ' + esc(rv.name) + ' (AI)</div>' +
+            '<div class="sc">' + fmt(rv.score) + '</div>' +
+            '<div class="rows">' + esc(T('budget')) + ' <b>' + money(rv.budget) + '</b><br>' +
+            esc(T('remaining')) + ' <b>' + money(rv.remaining) + '</b><br>' +
+            esc(T('missionsMet')) + ' <b>' + rv.met + '/' + rv.missions.length + '</b></div></div>' +
+        '</div><div class="winner">' + esc(verdict) + '</div>';
+    }
+    if (state.mode === 'duo' && state.duo && state.duo.p1 && state.duo.p2) {
+      var a = state.duo.p1, b = state.duo.p2;
+      var v = a.score > b.score ? 'P1 ' + T('win') : a.score < b.score ? 'P2 ' + T('win') : T('draw');
+      return '<div class="vs-badge">1P ' + esc(T('vs')) + ' 2P</div>' +
+        '<div class="duo-cards">' +
+          '<div class="duo-card ' + (a.score >= b.score ? 'me' : '') + '"><div class="who">🙋 P1 · ' + esc(T('yourTrip')) + '</div>' +
+            '<div class="sc">' + fmt(a.score) + '</div>' +
+            '<div class="rows">' + esc(T('budget')) + ' <b>' + money(a.budget) + '</b><br>' +
+            esc(T('remaining')) + ' <b>' + money(a.remaining) + '</b><br>' +
+            esc(T('missionsMet')) + ' <b>' + a.met + '/' + a.missions.length + '</b><br>' +
+            esc(T(a.titleKey)) + '</div></div>' +
+          '<div class="duo-card ' + (b.score >= a.score ? 'me' : '') + '"><div class="who">🙋 P2 · ' + esc(T('yourTrip')) + '</div>' +
+            '<div class="sc">' + fmt(b.score) + '</div>' +
+            '<div class="rows">' + esc(T('budget')) + ' <b>' + money(b.budget) + '</b><br>' +
+            esc(T('remaining')) + ' <b>' + money(b.remaining) + '</b><br>' +
+            esc(T('missionsMet')) + ' <b>' + b.met + '/' + b.missions.length + '</b><br>' +
+            esc(T(b.titleKey)) + '</div></div>' +
+        '</div><div class="winner">' + esc(v) + '</div>';
+    }
+    return '';
+  }
+
+  function rankingHTML() {
+    var rows = rankingRows();
+    return '<div class="rsec"><h3>' + esc(T('ranking')) + '</h3><div class="rank">' +
+      rows.map(function (r, i) {
+        var medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : (i + 1);
+        return '<div class="rrow ' + (r.me ? 'me' : '') + '"><span class="pos">' + medal + '</span>' +
+          '<span class="av">' + r.avatar + '</span>' +
+          '<span class="nm">' + esc(r.me ? (state.lang === 'ko' ? '나' : state.lang === 'ja' ? '自分' : state.lang === 'es' ? 'Yo' : 'Me') : r.name) +
+            (r.me ? '<i>' + esc(T('yourTrip')) + '</i>' : '') + '</span>' +
+          '<span class="pts">' + fmt(r.score) + '</span></div>';
+      }).join('') +
+      '</div><div class="rank-note">' + esc(T('rankingSub')) + '</div></div>';
+  }
+  function reviewHTML() {
+    var mine = myReviews();
+    var seeds = SEED_REVIEWS[state.lang] || SEED_REVIEWS.ko;
+    var list = mine.concat(seeds);
+    var shown = state.showRevs ? list : list.slice(0, 2);
+    return '<div class="rsec"><h3>' + esc(T('rating')) + '</h3>' +
+      '<div style="font-size:11px;color:var(--muted);margin-bottom:4px">' + esc(T('ratingSub')) + '</div>' +
+      '<div class="stars">' + [1, 2, 3, 4, 5].map(function (n) {
+        return '<button class="' + (state.rating >= n ? 'on' : '') + '" data-act="rate:' + n + '" aria-label="' + n + '">★</button>';
+      }).join('') + '</div>' +
+      '<div class="review-box"><textarea id="reviewText" placeholder="' + esc(T('reviewPlaceholder')) + '">' + esc(state.reviewText) + '</textarea>' +
+        '<button class="btn btn-green" data-act="submitReview">' + esc(T('submitReview')) + '</button></div>' +
+      '<div class="rev-head" data-act="toggleRevs"><span>' + esc(T('reviews')) + ' (' + list.length + ')</span><span>' + (state.showRevs ? '▴' : '▾') + '</span></div>' +
+      shown.map(function (r) {
+        return '<div class="rev"><div class="top"><span>' + (r.flag || '🙂') + '</span><b>' + esc(r.name) + '</b>' +
+          '<span class="stars-mini">' + '★★★★★'.slice(0, r.stars) + '</span></div>' +
+          '<div class="txt">' + esc(r.text) + '</div></div>';
+      }).join('') +
+    '</div>';
+  }
+
+  function renderResult() {
+    var res = state.result;
+    if (!res) { backHome(); return; }
+    var isDuo = state.mode === 'duo' && state.duo && state.duo.p2;
+    var main = isDuo ? state.duo.p2 : res;
+    var html = '<div class="screen result">' + fascia() +
+      '<div class="result-head">' +
+        '<div class="big-stamp"><div><b>' + esc(T('stampDone')) + '</b><span>SEOUL DAY TRIP</span></div></div>' +
+        '<div class="score-line"><span class="sc">' + fmt(main.score) + '<small>' + esc(pts(0).replace('0', '').trim() || T('score')) + '</small></span>' +
+          '<span class="gr">' + main.grade + '</span></div>' +
+        '<div class="title-chip">' + esc(T(main.titleKey)) + '</div>' +
+        '<p class="result-sub">' + esc(T('remaining')) + ' ' + money(main.remaining) + ' · ' +
+          esc(T('missionsMet')) + ' ' + main.met + '/' + main.missions.length + ' · ' +
+          esc(T('visitCount', { n: main.spots })) + '</p>' +
+      '</div>' +
+      '<div style="text-align:center;font-size:10.5px;color:var(--muted);padding-top:6px">' + esc(T('resultSub')) + '</div>' +
+      '<div class="guide" style="margin:6px 14px 0">' + esc(T('guideResult')) + '</div>' +
+      receiptHTML(main, false) +
+      compareHTML(res) +
+      '<div class="rsec"><h3>' + esc(T('missions')) + '</h3><div class="mlist">' +
+        main.missions.map(function (k) {
+          var d = MISSION_DEFS[k], on = resultMissionMet(main, k);
+          return '<div class="mrow ' + (on ? 'on' : '') + '"><span class="ic">' + d.ico + '</span>' +
+            '<span>' + esc(T(d.label)) + '</span><span class="val ' + (on ? '' : 'no') + '">' +
+            (on ? '✓ ' + esc(T('missionDone')) : '—') + '</span></div>';
+        }).join('') + '</div></div>' +
+      rankingHTML() +
+      reviewHTML() +
+      adHTML(1) +
+      '<div class="sheet-actions" style="padding:4px 14px 6px">' +
+        '<button class="btn btn-primary" data-act="again">' + esc(T('again')) + '</button>' +
+        '<button class="btn" data-act="share">' + esc(T('share')) + '</button>' +
+        '<button class="btn btn-ghost" data-act="home">' + esc(T('home')) + '</button>' +
+      '</div>' +
+    '</div>';
+    app.innerHTML = html + overlays();
+    afterRender();
+    if (!state.printed) {
+      state.printed = true;
+      var n = Math.min(6, main.entries.length + 1);
+      for (var i = 0; i < n; i++) setTimeout(function () { Sfx.print(); }, 120 + i * 220);
+    }
+  }
+
+  /* ---------------- overlays ---------------- */
+  function priceLabel(n) {
+    return fmt(n) + (state.lang === 'ko' ? '원' : state.lang === 'ja' ? 'ウォン' : '');
+  }
+  function overlays() {
+    var h = '';
+    if (state.ask) h += askHTML();
+    if (state.event) h += eventHTML();
+    if (state.sheet) h += sheetHTML();
+    return h;
+  }
+
+  function askHTML() {
+    var isRide = state.ask.indexOf('ride:') === 0;
+    var f = isRide ? null : findItem(state.ask);
+    var name = isRide ? L(rideById('taxi').n) : (f ? L(f.item.n) : '');
+    var emoji = isRide ? '🚕' : (f ? f.item.emoji : '🎁');
+    var yes = isRide ? 'rideAskYes' : 'askYes:' + state.ask;
+    return '<div class="modal-wrap"><div class="backdrop" data-act="askNo"></div><div class="evt ask">' +
+      '<span class="tag">' + esc(T('secretPrice')) + '</span>' +
+      '<div class="em">' + emoji + '</div>' +
+      '<h3>' + esc(name) + '</h3>' +
+      '<p>' + esc(T('hiddenAsk')) + '</p>' +
+      '<div class="sheet-actions" style="padding:0">' +
+        '<button class="btn" data-act="askNo">' + esc(T('no')) + '</button>' +
+        '<button class="btn btn-primary" data-act="' + yes + '">' + esc(T('buy')) + '</button>' +
+      '</div></div></div>';
+  }
+
+  function eventHTML() {
+    var inst = state.event, ev = inst.def;
+    var g = state.game;
+    var opts = ev.opts.map(function (o, i) {
+      var cost = o.cost || 0;
+      var dis = cost > g.remaining ? ' disabled' : '';
+      var right = '';
+      if (inst.cashback) right = '+' + moneyShort(inst.cashback);
+      else if (o.refund) right = '+' + moneyShort(o.refund);
+      else if (cost > 0) right = '−' + moneyShort(cost);
+      else if (o.cat) right = T('free');
+      return '<button class="opt" data-act="evopt:' + i + '"' + dis + '>' +
+        '<span>' + esc(L(o.label)) + '</span>' +
+        (right ? '<span class="price">' + esc(right) + '</span>' : '') + '</button>';
+    }).join('');
+    return '<div class="modal-wrap"><div class="backdrop"></div><div class="evt">' +
+      '<span class="tag">' + esc(T('eventGot')) + '</span>' +
+      '<div class="em">' + ev.emoji + '</div>' +
+      '<h3>' + esc(L(ev.title)) + '</h3>' +
+      '<p>' + esc(L(ev.desc)) + '</p>' +
+      '<div class="guide stamp on-card" style="text-align:left;margin:0 0 9px">' + esc(T('guideEvent')) + '</div>' + opts + '</div></div>';
+  }
+
+  function sheetHTML() {
+    var s = state.sheet, body = '', title = '';
+    if (s === 'lang') {
+      title = T('language');
+      body = '<div class="lang-grid">' + LANGS.map(function (l) {
+        return '<button class="mode" data-act="setlang:' + l + '">' +
+          '<span class="mode-ico">' + FLAG[l] + '</span>' +
+          '<span class="mode-body"><span class="mode-t">' + LANG_NAME[l] + '</span>' +
+          '<span class="mode-d">' + (state.lang === l ? '✓ ' + T('missionDone') : '') + '</span></span></button>';
+      }).join('') + '</div>';
+    } else if (s === 'install') {
+      var pack = installPack(), key = platformKey(), list = pack[key] || pack.and;
+      var ico = key === 'app' ? '🌐' : key === 'ios' ? '🧭' : '🤖';
+      title = pack.title;
+      body = '<p class="ins-lead">' + ico + ' ' + esc(pack.lead) + '</p>' +
+        '<div class="guide" style="margin:0 0 9px">' + esc(T('guideInstall')) + '</div>' +
+        '<ol class="ins-steps">' + list.map(function (st, i) {
+          return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(st) + '</span></li>';
+        }).join('') + '</ol>' +
+        '<div class="ins-url">' + esc(T('installUrlHint')) +
+          '<a href="https://henry88587113-tech.github.io/seoul-trip-world/" target="_blank" rel="noopener">henry88587113-tech.github.io/seoul-trip-world</a></div>' +
+        '<div class="sheet-actions"><button class="btn btn-primary" data-act="closeSheet">' + esc(T('installClose')) + '</button></div>';
+    } else if (s === 'spot') {
+      var sp = spotById(state.sheetSpot), g = state.game;
+      title = sp ? L(sp.name) : '';
+      body = sp ? '<p class="sheet-note">' + sp.emoji + ' ' + esc(L(sp.sub)) + ' · ' + esc(T('itemsN', { n: sp.items.length })) + '</p>' +
+        '<div class="guide stamp" style="margin:0 0 8px">' + esc(T('guideSpot')) + '</div>' +
+        (state.hintMsg ? '<div class="hint-card" style="margin-bottom:8px">💡 ' + esc(state.hintMsg) + '</div>' : '') +
+        '<div class="items">' + sp.items.map(function (it) {
+          var n = 0;
+          g.entries.forEach(function (e) { if (e.itemId === it.id && e.kind === 'item') n++; });
+          var hidden = g.hidden[it.id] && !g.revealed[it.id];
+          return '<div class="item ' + (n ? 'owned' : '') + ' ' + (hidden ? 'hidden' : '') + '">' +
+            '<span class="em">' + it.emoji + '</span>' +
+            '<span class="nm"><b>' + esc(L(it.n)) + '</b><i>' + esc(T(it.cat === 'exp' ? 'catExp' : it.cat === 'meal' ? 'catMeal' : it.cat === 'snack' ? 'catSnack' : 'catSouvenir')) + (n ? ' · ×' + n : '') + '</i></span>' +
+            '<span class="pr ' + (hidden ? 'q' : '') + '">' + (hidden ? '???' : priceLabel(it.price)) + '</span>' +
+            '<button class="add" data-act="ask:' + it.id + '" aria-label="' + esc(T('buy')) + '">+</button></div>';
+        }).join('') + '</div>' +
+        '<button class="hint-btn" data-act="hintHere" style="margin-top:10px;' + (g.hint ? '' : 'opacity:.45') + '">💡 ' +
+          esc(T('hintLeft', { n: g.hint })) + '</button>' +
+        '<div class="sheet-hintline">' + esc(T('guideHint')) + '</div>'
+        : '';
+    } else if (s === 'ride') {
+      title = T('ride');
+      var gg = state.game;
+      body = '<div class="sheet-note">' + esc(T('rideSub')) + '</div>' +
+        '<div class="guide stamp" style="margin:0 0 8px">' + esc(T('guideRide')) + '</div>' +
+        '<div class="items ride-list">' + RIDES.map(function (r) {
+          var pr = r.id === 'taxi' ? '???' : (r.price === 0 ? T('free') : priceLabel(r.price));
+          return '<div class="item"><span class="em">' + r.emoji + '</span>' +
+            '<span class="nm"><b>' + esc(L(r.n)) + '</b><i>' + (r.id === 'taxi' ? esc(T('hiddenAsk')) : '') + '</i></span>' +
+            '<span class="pr ' + (r.id === 'taxi' ? 'q' : '') + '">' + pr + '</span>' +
+            '<button class="add" data-act="ridego:' + r.id + '" aria-label="' + esc(L(r.n)) + '">' + (r.price === 0 && r.id !== 'taxi' ? '🚶' : '+') + '</button></div>';
+        }).join('') + '</div>' +
+        '<div class="sheet-hintline">' + esc(T('hintAsk')) + '</div>';
+    } else if (s === 'receipt') {
+      title = T('receipt');
+      body = receiptMini(state.game);
+    } else if (s === 'finish') {
+      var g2 = state.game;
+      title = T('finishConfirm');
+      body = '<p class="sheet-note">' + esc(T('finishConfirmSub', { money: money(g2.remaining) })) + '</p>' +
+        '<div class="guide" style="margin:0 0 9px">' + esc(T('guideFinish')) + '</div>' +
+        '<div class="hint-card" style="text-align:left;margin-bottom:10px">' +
+          '<div style="display:flex;justify-content:space-between"><span>' + esc(T('remaining')) + '</span><b>' + money(g2.remaining) + '</b></div>' +
+          '<div style="display:flex;justify-content:space-between;margin-top:4px"><span>' + esc(T('missionsMet')) + '</span><b>' +
+            g2.missionKeys.filter(function (k) { return missionMet(g2, k); }).length + '/' + g2.missionKeys.length + '</b></div>' +
+        '</div>' +
+        '<div class="sheet-actions"><button class="btn" data-act="closeSheet">' + esc(T('finishNo')) + '</button>' +
+        '<button class="btn btn-primary" data-act="finishYes">' + esc(T('finishYes')) + '</button></div>';
+    } else if (s === 'quit') {
+      title = T('quit');
+      body = '<p class="sheet-note">' + esc(T('quitConfirm')) + '</p>' +
+        '<div class="sheet-actions"><button class="btn" data-act="closeSheet">' + esc(T('finishNo')) + '</button>' +
+        '<button class="btn btn-primary" data-act="home">' + esc(T('quitYes')) + '</button></div>';
+    } else if (s === 'share') {
+      title = T('share');
+      var txt = state.shareText || shareText();
+      body = '<p class="sheet-note">' + esc(T('shareHint')) + '</p>' +
+        '<textarea class="share-text" id="shareBox" readonly>' + esc(txt) + '</textarea>' +
+        '<div class="sheet-hintline">' + esc(T('copyHint')) + '</div>' +
+        '<div class="sheet-actions"><button class="btn btn-primary" data-act="copyShare">' + esc(T('copy')) + '</button></div>';
+    }
+    return '<div class="backdrop" data-act="closeSheet"></div>' +
+      '<div class="sheet"><div class="sheet-grip"></div>' +
+      '<div class="sheet-h">' + esc(title) +
+      '<button class="x" data-act="closeSheet" aria-label="' + esc(T('close')) + '">✕</button></div>' +
+      '<div class="sheet-body">' + body + '</div></div>';
+  }
+
+  function receiptMini(g) {
+    if (!g.entries.length) return '<p class="sheet-note">' + esc(T('noBest')) + '</p>' + '<div class="guide" style="margin:0">' + esc(T('guideReceipt')) + '</div>';
+    return '<div class="guide" style="margin:0 0 9px">' + esc(T('guideReceipt')) + '</div>' +
+      '<div class="items">' + g.entries.map(function (e) {
+      return '<div class="item"><span class="em">' + itemEmoji(e) + '</span>' +
+        '<span class="nm"><b>' + esc(itemName(e)) + '</b><i>' + esc(e.kind === 'ride' ? T('ride') : e.kind === 'refund' ? T('refund') : '') + '</i></span>' +
+        '<span class="pr">' + (e.price < 0 ? '−' + fmt(Math.abs(e.price)) : e.price === 0 ? T('free') : priceLabel(e.price)) + '</span></div>';
+    }).join('') + '</div>' +
+    '<div class="rtotal" style="color:var(--ink);border-top:1px dashed var(--line);margin-top:10px;padding-top:8px">' +
+      '<div style="display:flex;justify-content:space-between;font-size:12px"><span>' + esc(T('totalSpent')) + '</span><b>' + money(g.budget - g.remaining) + '</b></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px"><span>' + esc(T('remaining')) + '</span><b>' + money(g.remaining) + '</b></div>' +
+      '<button class="btn btn-primary wide" data-act="closeSheet" style="margin-top:10px">' + esc(T('close')) + '</button>' +
+    '</div>';
+  }
+
+  /* ---------------- post render ---------------- */
+  function afterRender() {
+    if (state.sheet === 'spot' && state.sheetScroll) {
+      var b = document.querySelector('.sheet-body');
+      if (b) b.scrollTop = state.sheetScroll;
+    }
+    var ta = document.getElementById('reviewText');
+    if (ta) {
+      ta.addEventListener('input', function () { state.reviewText = ta.value; });
+    }
+  }
+
+  /* ---------------- event wiring ---------------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el) return;
+    var act = el.getAttribute('data-act');
+    var parts = act.split(':');
+    var cmd = parts[0], arg = parts[1];
+
+    if (cmd === 'lang') { state.sheet = 'lang'; Sfx.tap(); render(); return; }
+    if (cmd === 'setlang') { Sfx.tap(); setLang(arg); return; }
+    if (cmd === 'sfx') {
+      state.sfx = !state.sfx; Sfx.on = state.sfx;
+      try { localStorage.setItem('st.sfx', state.sfx ? '1' : '0'); } catch (er) {}
+      if (state.sfx) Sfx.coin();
+      render(); return;
+    }
+    if (cmd === 'tts') {
+      state.tts = !state.tts; Voice.on = state.tts;
+      try { localStorage.setItem('st.tts', state.tts ? '1' : '0'); } catch (er) {}
+      if (state.tts) { if (!Voice.supported) toast(T('noVoice')); else say(T('voice') + ' ON', 1); }
+      else Voice.stop();
+      render(); return;
+    }
+    if (cmd === 'reroll') { freshRoll(); Sfx.coin(); render(); return; }
+    if (cmd === 'start') { Sfx.tap(); startGame(arg, true); return; }
+    if (cmd === 'spot') { openSpot(arg); return; }
+    if (cmd === 'ride') { openRides(); return; }
+    if (cmd === 'closeSheet') { closeSheet(); return; }
+    if (cmd === 'ask') { askBuy(arg); return; }
+    if (cmd === 'askYes') { doBuy(arg); return; }
+    if (cmd === 'askNo') { state.ask = null; Sfx.tap(); render(); return; }
+    if (cmd === 'ridego') { askRide(arg); return; }
+    if (cmd === 'rideAskYes') { doRide('taxi'); return; }
+    if (cmd === 'hint') { useHint(null); return; }
+    if (cmd === 'hintHere') { useHint(state.ask || null); return; }
+    if (cmd === 'evopt') { pickEvent(parseInt(arg, 10)); return; }
+    if (cmd === 'finish') { state.sheet = 'finish'; Sfx.tap(); render(); return; }
+    if (cmd === 'finishYes') { endGame(); return; }
+    if (cmd === 'quit') { state.sheet = 'quit'; render(); return; }
+    if (cmd === 'home') { backHome(); return; }
+    if (cmd === 'again') { startGame(state.mode, false); return; }
+    if (cmd === 'p2start') { startP2(); return; }
+    if (cmd === 'receipt') { state.sheet = 'receipt'; state.sheetScroll = 0; Sfx.tap(); render(); return; }
+    if (cmd === 'install') { openInstall(); return; }
+    if (cmd === 'share') { state.shareText = shareText(); state.sheet = 'share'; Sfx.tap(); render(); return; }
+    if (cmd === 'copyShare') { copyShare(); return; }
+    if (cmd === 'rate') { state.rating = parseInt(arg, 10); Sfx.tap(); render(); return; }
+    if (cmd === 'submitReview') { addReview(); return; }
+    if (cmd === 'toggleRevs') { state.showRevs = !state.showRevs; Sfx.tap(); render(); return; }
+  });
+
+  /* sheet scroll memory */
+  document.addEventListener('scroll', function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains('sheet-body')) state.sheetScroll = t.scrollTop;
+  }, true);
+
+  document.addEventListener('pointerdown', function once() {
+    Sfx.ctx();
+    document.removeEventListener('pointerdown', once);
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) Voice.stop();
+  });
+
+  /* ---------------- render ---------------- */
+  function render() {
+    if (state.screen === 'home') renderHome();
+    else if (state.screen === 'trip') renderTrip();
+    else if (state.screen === 'handover') renderHandover();
+    else if (state.screen === 'result') renderResult();
+    else backHome();
+  }
+
+  /* ---------------- boot ---------------- */
+  loadPrefs();
+  Voice.load();
+  freshRoll();
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    Sfx.coin();
+    toast(T('installOk'));
+    if (state.screen === 'home') render();
+  });
+  window.addEventListener('resize', function () {
+    /* keep layout width honest on rotate */
+    document.documentElement.setAttribute('data-wide', '');
+  });
+  render();
+
+  /* expose for tests */
+  window.SEOULUI = {
+    state: state,
+    render: render,
+    startGame: startGame,
+    buyItem: doBuy,
+    ride: doRide,
+    endGame: endGame,
+    evaluate: evaluate,
+    newGame: newGame,
+    aiPlay: aiPlay
+  };
+})();
+
+</script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){});}</script>
+</body>
+</html>
