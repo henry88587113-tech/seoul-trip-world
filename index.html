@@ -348,6 +348,9 @@ html[data-wide] .app{max-width:520px}
 .guide-video{width:100%;max-height:58vh;border-radius:14px;background:#1a1208;display:block;box-shadow:0 10px 24px rgba(0,0,0,.2)}
 .guide-row{display:flex;gap:8px}
 .guide-row .btn{flex:1}
+.guide-fallback{display:none;flex-direction:column;gap:9px;background:var(--paper-2);border:1px dashed var(--line);border-radius:14px;padding:14px}
+.guide-fallback .gf-msg{font-size:12px;color:var(--ink-2);line-height:1.45}
+.guide-fallback .btn{text-decoration:none;display:block;text-align:center}
 .guide-cap{font-size:11px;color:var(--muted);text-align:center;line-height:1.4}
 
 /* ---------------- sheet ---------------- */
@@ -614,7 +617,7 @@ var STR = {
     missions: '오늘의 미션',
     missionDone: '완료',
     install: '앱 다운로드',
-    guide: '30초 가이드 영상', guideSub: '실제 플레이 화면으로 바로 배우기', guideSound: '소리 켜기', guideCap: '실제 플레이 화면 · 한국어 안내 + 영어 자막',
+    guide: '30초 가이드 영상', guideSub: '실제 플레이 화면으로 바로 배우기', guideSound: '소리 켜기', guideCap: '실제 플레이 화면 · 한국어 안내 + 영어 자막', guideOpen: '브라우저에서 영상 열기', guideBlocked: '앱 안에서는 영상이 안 열려요. 브라우저로 열어 주세요.',
     installSub: '무료 · 오프라인에서도',
     playSolo: '혼자 여행 도전',
     playSoloDesc: '랜덤 경비로 0원 맞추기',
@@ -771,7 +774,7 @@ var STR = {
     missions: "Today's missions",
     missionDone: 'Done',
     install: 'Get the app',
-    guide: 'Watch 30s guide', guideSub: 'Learn from the real gameplay', guideSound: 'Sound on', guideCap: 'Real gameplay · Korean narration with English subtitles',
+    guide: 'Watch 30s guide', guideSub: 'Learn from the real gameplay', guideSound: 'Sound on', guideCap: 'Real gameplay · Korean narration with English subtitles', guideOpen: 'Open the video in a browser', guideBlocked: 'Video cannot play inside the app. Open it in a browser.',
     installSub: 'Free · works offline',
     playSolo: 'Solo trip',
     playSoloDesc: 'Spend the random budget down to 0',
@@ -928,7 +931,7 @@ var STR = {
     missions: '今日のミッション',
     missionDone: '達成',
     install: 'アプリを入れる',
-    guide: '30秒ガイド動画', guideSub: '実際のプレイ画面でかんたんに', guideSound: '音を出す', guideCap: '実際のプレイ画面 · 韓国語ナレーション＋英語字幕',
+    guide: '30秒ガイド動画', guideSub: '実際のプレイ画面でかんたんに', guideSound: '音を出す', guideCap: '実際のプレイ画面 · 韓国語ナレーション＋英語字幕', guideOpen: 'ブラウザで動画を開く', guideBlocked: 'アプリ内では動画を再生できません。ブラウザで開いてください。',
     installSub: '無料・オフラインでも',
     playSolo: 'ひとり旅チャレンジ',
     playSoloDesc: 'ランダム予算を0に合わせる',
@@ -1085,7 +1088,7 @@ var STR = {
     missions: 'Misiones de hoy',
     missionDone: 'Hecho',
     install: 'Descargar la app',
-    guide: 'Guía en 30 s', guideSub: 'Aprende con la partida real', guideSound: 'Activar sonido', guideCap: 'Partida real · narración en coreano con subtítulos en inglés',
+    guide: 'Guía en 30 s', guideSub: 'Aprende con la partida real', guideSound: 'Activar sonido', guideCap: 'Partida real · narración en coreano con subtítulos en inglés', guideOpen: 'Abrir el vídeo en el navegador', guideBlocked: 'El vídeo no se reproduce dentro de la app. Ábrelo en el navegador.',
     installSub: 'Gratis · funciona sin conexión',
     playSolo: 'Viaje en solitario',
     playSoloDesc: 'Gasta el presupuesto hasta 0',
@@ -2822,6 +2825,10 @@ function rankingRows() {
         '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto">' +
           '<source src="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" type="video/mp4">' +
         '</video>' +
+        '<div class="guide-fallback" id="guideFallback">' +
+          '<div class="gf-msg">🎬 ' + esc(T('guideBlocked')) + '</div>' +
+          '<a class="btn btn-primary" href="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" target="_blank" rel="noopener">▶ ' + esc(T('guideOpen')) + '</a>' +
+        '</div>' +
         '<div class="guide-row">' +
           '<button class="btn btn-primary" data-act="guideSound">🔊 ' + esc(T('guideSound')) + '</button>' +
           '<button class="btn" data-act="closeSheet">' + esc(T('close')) + '</button>' +
@@ -2937,7 +2944,17 @@ function rankingRows() {
     if (cmd === 'guide') {
       state.sheet = 'guide'; Sfx.tap(); render();
       var gv = document.getElementById('guideVideo');
-      if (gv) { gv.muted = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      if (gv) {
+        gv.muted = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {});
+        var fb = function () {
+          var f = document.getElementById('guideFallback');
+          if (f) f.style.display = 'flex';
+          gv.style.display = 'none';
+        };
+        var sr = gv.querySelector('source');
+        if (sr) sr.addEventListener('error', fb);
+        setTimeout(function () { if (gv.readyState < 2) fb(); }, 2400);
+      }
       return;
     }
     if (cmd === 'guideSound') {
