@@ -330,6 +330,26 @@ html[data-wide] .app{max-width:520px}
 .trip-bottom .receipt-btn{flex:0 0 auto}
 .trip-bottom .finish-btn{flex:1}
 
+
+/* guide video CTA */
+.guide-cta{
+  display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:10px 14px 0;
+  padding:11px 13px;height:auto;border-radius:14px;
+  background:linear-gradient(135deg,#4a2b52,#2a1730);
+  color:#fff;box-shadow:0 8px 18px rgba(74,43,82,.3);
+  text-align:left;border:1px solid rgba(255,150,190,.35);
+}
+.guide-cta .ic{font-size:20px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.guide-cta .tx{display:flex;flex-direction:column;line-height:1.25;min-width:0;flex:1}
+.guide-cta .tx b{font-size:14px;font-weight:800;color:#fff}
+.guide-cta .tx i{font-style:normal;font-size:10.5px;color:#f2c9dd}
+.guide-cta .ar{font-size:12px;color:#ff9ec4}
+.guide-wrap{display:flex;flex-direction:column;gap:9px}
+.guide-video{width:100%;max-height:58vh;border-radius:14px;background:#1a1208;display:block;box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.guide-row{display:flex;gap:8px}
+.guide-row .btn{flex:1}
+.guide-cap{font-size:11px;color:var(--muted);text-align:center;line-height:1.4}
+
 /* ---------------- sheet ---------------- */
 .backdrop{position:fixed;inset:0;background:rgba(20,14,6,.45);z-index:40;animation:fade .18s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -594,6 +614,7 @@ var STR = {
     missions: '오늘의 미션',
     missionDone: '완료',
     install: '앱 다운로드',
+    guide: '30초 가이드 영상', guideSub: '실제 플레이 화면으로 바로 배우기', guideSound: '소리 켜기', guideCap: '실제 플레이 화면 · 한국어 안내 + 영어 자막',
     installSub: '무료 · 오프라인에서도',
     playSolo: '혼자 여행 도전',
     playSoloDesc: '랜덤 경비로 0원 맞추기',
@@ -750,6 +771,7 @@ var STR = {
     missions: "Today's missions",
     missionDone: 'Done',
     install: 'Get the app',
+    guide: 'Watch 30s guide', guideSub: 'Learn from the real gameplay', guideSound: 'Sound on', guideCap: 'Real gameplay · Korean narration with English subtitles',
     installSub: 'Free · works offline',
     playSolo: 'Solo trip',
     playSoloDesc: 'Spend the random budget down to 0',
@@ -906,6 +928,7 @@ var STR = {
     missions: '今日のミッション',
     missionDone: '達成',
     install: 'アプリを入れる',
+    guide: '30秒ガイド動画', guideSub: '実際のプレイ画面でかんたんに', guideSound: '音を出す', guideCap: '実際のプレイ画面 · 韓国語ナレーション＋英語字幕',
     installSub: '無料・オフラインでも',
     playSolo: 'ひとり旅チャレンジ',
     playSoloDesc: 'ランダム予算を0に合わせる',
@@ -1062,6 +1085,7 @@ var STR = {
     missions: 'Misiones de hoy',
     missionDone: 'Hecho',
     install: 'Descargar la app',
+    guide: 'Guía en 30 s', guideSub: 'Aprende con la partida real', guideSound: 'Activar sonido', guideCap: 'Partida real · narración en coreano con subtítulos en inglés',
     installSub: 'Gratis · funciona sin conexión',
     playSolo: 'Viaje en solitario',
     playSoloDesc: 'Gasta el presupuesto hasta 0',
@@ -2416,6 +2440,11 @@ function rankingRows() {
           '<span class="tx"><b>' + esc(T('install')) + '</b><i>' + esc(T('installSub')) + '</i></span>' +
           '<span class="ar">›</span></button>') +
 
+      '<button class="guide-cta" data-act="guide">' +
+        '<span class="ic">🎬</span>' +
+        '<span class="tx"><b>' + esc(T('guide')) + '</b><i>' + esc(T('guideSub')) + '</i></span>' +
+        '<span class="ar">▶</span></button>' +
+
       '<div class="guide big" style="margin-top:14px">' + esc(T('guideHome')) + '</div>' +
 
       '<div class="modes">' +
@@ -2787,6 +2816,18 @@ function rankingRows() {
             '<button class="add" data-act="ridego:' + r.id + '" aria-label="' + esc(L(r.n)) + '">' + (r.price === 0 && r.id !== 'taxi' ? '🚶' : '+') + '</button></div>';
         }).join('') + '</div>' +
         '<div class="sheet-hintline">' + esc(T('hintAsk')) + '</div>';
+    } else if (s === 'guide') {
+      title = T('guide');
+      body = '<div class="guide-wrap">' +
+        '<video id="guideVideo" class="guide-video" controls playsinline autoplay muted preload="auto">' +
+          '<source src="https://henry88587113-tech.github.io/seoul-trip-world/assets/guide.mp4" type="video/mp4">' +
+        '</video>' +
+        '<div class="guide-row">' +
+          '<button class="btn btn-primary" data-act="guideSound">🔊 ' + esc(T('guideSound')) + '</button>' +
+          '<button class="btn" data-act="closeSheet">' + esc(T('close')) + '</button>' +
+        '</div>' +
+        '<div class="guide-cap">' + esc(T('guideCap')) + '</div>' +
+      '</div>';
     } else if (s === 'receipt') {
       title = T('receipt');
       body = receiptMini(state.game);
@@ -2893,6 +2934,17 @@ function rankingRows() {
     if (cmd === 'p2start') { startP2(); return; }
     if (cmd === 'receipt') { state.sheet = 'receipt'; state.sheetScroll = 0; Sfx.tap(); render(); return; }
     if (cmd === 'install') { openInstall(); return; }
+    if (cmd === 'guide') {
+      state.sheet = 'guide'; Sfx.tap(); render();
+      var gv = document.getElementById('guideVideo');
+      if (gv) { gv.muted = true; var pr = gv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      return;
+    }
+    if (cmd === 'guideSound') {
+      var vv = document.getElementById('guideVideo');
+      if (vv) { vv.muted = false; vv.volume = 1; var p2 = vv.play(); if (p2 && p2.catch) p2.catch(function () {}); }
+      return;
+    }
     if (cmd === 'share') { state.shareText = shareText(); state.sheet = 'share'; Sfx.tap(); render(); return; }
     if (cmd === 'copyShare') { copyShare(); return; }
     if (cmd === 'rate') { state.rating = parseInt(arg, 10); Sfx.tap(); render(); return; }
