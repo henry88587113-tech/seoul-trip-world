@@ -3513,7 +3513,6 @@ function rankingRows() {
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
     Sfx.coin();
-    toast(T('installOk'));
     if (state.screen === 'home') render();
   });
   window.addEventListener('resize', function () {
